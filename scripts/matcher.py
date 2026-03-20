@@ -80,6 +80,77 @@ def fuzzy_match_score(s1: str, s2: str) -> float:
     return SequenceMatcher(None, s1.lower(), s2.lower()).ratio()
 
 
+
+
+def is_physical_device(ha_device: dict) -> bool:
+    """
+    Filter out non-physical devices (system components, apps, integrations, plugins).
+    
+    Returns True if device appears to be actual hardware, False if it's software/virtual.
+    """
+    manufacturer = (ha_device.get('manufacturer') or '').strip()
+    model = (ha_device.get('model') or '').strip()
+    name = (ha_device.get('name') or '').strip()
+    
+    # Combine all fields for pattern matching
+    combined = f"{manufacturer} {model} {name}".lower()
+    
+    # NON-DEVICE PATTERNS (system components, apps, services, integrations)
+    non_device_patterns = [
+        # Home Assistant system components
+        'home assistant core',
+        'home assistant supervisor',
+        'home assistant host',
+        'home assistant operating system',
+        'home assistant backup',
+        'homebridge',
+        
+        # Apps, plugins, and add-ons
+        'official apps',
+        'home assistant app',
+        'plugin',
+        'integration',
+        'hacs',
+        'card-mod',
+        'bubble card',
+        'button-card',
+        
+        # Services and servers
+        'samba share',
+        'file editor',
+        'matter server',
+        'mosquitto broker',
+        'terminal & ssh',
+        'advanced ssh',
+        
+        # Virtual integrations
+        'forecast',
+        'google translate tts',
+        'system monitor',
+        'met.no',
+        
+        # Network/Bluetooth adapters (not consumer devices)
+        'bcm43438-bt',  # Raspberry Pi Bluetooth
+        'hci0',
+        
+        # Virtual/abstract entities
+        'sun',  # Sun integration
+        ' room',  # Philips Hue rooms (virtual groupings)
+    ]
+    
+    # Check if combined text contains any non-device pattern
+    for pattern in non_device_patterns:
+        if pattern in combined:
+            return False
+    
+    # Special case: Manufacturer is None or empty -> likely not a physical device
+    if not manufacturer or manufacturer.lower() in ['none', 'unknown']:
+        return False
+    
+    # If it passed all filters, it's likely a physical device
+    return True
+
+
 def match_device(ha_device: dict, atlas: Dict[str, dict]) -> Optional[dict]:
     """
     Attempt to match an HA device to an atlas entry.
@@ -156,6 +227,13 @@ def main():
     print(f"\nFetching devices from {args.ha_url}...")
     ha_devices = fetch_ha_devices(args.ha_url, args.token)
     print(f"Found {len(ha_devices)} devices in Home Assistant")
+
+    # Filter out non-physical devices
+    physical_devices = [d for d in ha_devices if is_physical_device(d)]
+    filtered_count = len(ha_devices) - len(physical_devices)
+    print(f"Filtered out {filtered_count} non-physical devices (apps, integrations, system components)")
+    print(f"Physical devices to match: {len(physical_devices)}")
+    ha_devices = physical_devices  # Replace with filtered list
     
     # Match devices
     print(f"\nMatching devices (min confidence: {args.min_confidence})...\n")
