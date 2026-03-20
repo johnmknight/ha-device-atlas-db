@@ -151,6 +151,57 @@ def is_physical_device(ha_device: dict) -> bool:
     return True
 
 
+def infer_device_category(ha_device: dict) -> Optional[str]:
+    """
+    Infer device category from name, model, and manufacturer strings.
+    
+    Uses pattern matching on common keywords to categorize devices before matching.
+    This helps with:
+    - Category-specific matching strategies
+    - Pre-populating atlas contributions
+    - Better UI grouping
+    
+    Returns: category string (lighting, hub, climate, etc.) or None
+    """
+    name = (ha_device.get('name') or '').lower()
+    model = (ha_device.get('model') or '').lower()
+    manufacturer = (ha_device.get('manufacturer') or '').lower()
+    
+    # Combine all fields for pattern matching
+    combined = f"{name} {model} {manufacturer}"
+    
+    # CATEGORY PATTERNS (ordered by specificity - more specific first)
+    category_patterns = {
+        'hub': ['hub', 'bridge', 'gateway', 'coordinator'],
+        'vacuum': ['vacuum', 'robotic cleaner', 'robot cleaner'],
+        'mobile': ['phone', 'iphone', 'pixel', 'galaxy', 'smartphone', 'ipad', 'tablet', 'kindle'],
+        'climate': ['thermostat', 'hvac', 'temperature control', 'climate', 'heating', 'cooling', 'nest learning'],
+        'lock': ['lock', 'deadbolt', 'smart lock', 'door lock'],
+        'doorbell': ['doorbell', 'video doorbell', 'ring doorbell'],
+        'camera': ['camera', 'webcam', 'security camera', 'surveillance'],
+        'switch': ['switch', 'smart switch', 'light switch', 'wall switch'],
+        'lighting': ['bulb', 'light', 'lamp', 'strip', 'led', 'hue white', 'hue color', 'tradfri', 'philips hue'],
+        'speaker': ['speaker', 'echo', 'alexa', 'google home', 'nest audio', 'homepod', 'sonos'],
+        'display': ['display', 'nest hub', 'echo show', 'smart display', 'screen', 'touchscreen'],
+        'sensor': ['sensor', 'motion sensor', 'door sensor', 'window sensor', 'temperature sensor', 'humidity sensor', 'leak detector'],
+        'router': ['router', 'wifi router', 'mesh router', 'eero', 'orbi', 'access point', 'wifi system'],
+        'printer': ['printer', 'laserjet', 'inkjet', 'laser printer', 'all-in-one', 'mfc-', 'dcp-'],
+        'appliance': ['washer', 'dryer', 'dishwasher', 'refrigerator', 'oven', 'microwave', 'coffee maker'],
+        'outlet': ['outlet', 'smart plug', 'power strip', 'socket'],
+        'garage': ['garage door', 'garage opener', 'myq'],
+        'valve': ['valve', 'water valve', 'gas valve', 'shutoff'],
+    }
+    
+    # Check patterns in order
+    for category, patterns in category_patterns.items():
+        for pattern in patterns:
+            if pattern in combined:
+                return category
+    
+    # If no pattern matched, return None (unknown category)
+    return None
+
+
 def match_device(ha_device: dict, atlas: Dict[str, dict]) -> Optional[dict]:
     """
     Attempt to match an HA device to an atlas entry.
@@ -242,21 +293,28 @@ def main():
     unmatched = []
     
     for ha_device in ha_devices:
+        # Infer device category
+        inferred_category = infer_device_category(ha_device)
+        
         match_result = match_device(ha_device, atlas)
         
         if match_result and match_result['confidence'] >= args.min_confidence:
             matches.append({
                 'ha_device': ha_device,
+                'inferred_category': inferred_category,
                 'atlas_match': match_result['device'],
                 'confidence': match_result['confidence'],
                 'match_type': match_result['match_type']
             })
             print(f"[MATCH] {ha_device.get('name', 'Unknown')} -> {match_result['device']['product_name']} "
-                  f"({match_result['confidence']:.2f}, {match_result['match_type']})")
+                  f"({match_result['confidence']:.2f}, {match_result['match_type']}) [{inferred_category or 'unknown'}]")
         else:
-            unmatched.append(ha_device)
+            unmatched.append({
+                **ha_device,
+                'inferred_category': inferred_category
+            })
             print(f"[NO MATCH] {ha_device.get('name', 'Unknown')} ({ha_device.get('manufacturer', 'Unknown')} "
-                  f"{ha_device.get('model', 'Unknown')})")
+                  f"{ha_device.get('model', 'Unknown')}) [{inferred_category or 'unknown'}]")
     
     # Summary
     print(f"\n{'='*60}")
