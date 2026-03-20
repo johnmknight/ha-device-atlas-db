@@ -1,77 +1,69 @@
 ---
-name: Add Device to Atlas
-about: Contribute a new device entry to the database
-title: '[Device] Manufacturer Model Name'
+name: Add Device
+about: Contribute a device to the Device Atlas
+title: '[Device] '
 labels: device-contribution
 assignees: ''
 ---
 
-## Device Information
+**Device Information**
 
-**Manufacturer:**
-**Model Number:**
-**Product Name:**
-**Category:** (climate/lighting/security/sensor/switch/cover/lock/media/vacuum/appliance/energy/camera/doorbell/hub/other)
+Manufacturer:
+Model:
+Product Name:
 
-## Protocols
+**Protocols** (check all that apply)
 - [ ] WiFi
 - [ ] Zigbee
 - [ ] Z-Wave
-- [ ] Bluetooth
 - [ ] Matter
 - [ ] Thread
+- [ ] Bluetooth
 - [ ] Ethernet
 - [ ] Proprietary
 
-## Capabilities
-(List all, e.g., temperature, humidity, motion_detection, brightness, rgb_color, etc.)
+**Category** (select one)
+- [ ] Climate (thermostats, HVAC)
+- [ ] Lighting (bulbs, strips, switches)
+- [ ] Security (cameras, alarms, sensors)
+- [ ] Sensor (motion, temperature, leak, etc.)
+- [ ] Switch (plugs, relays)
+- [ ] Cover (blinds, shades, garage doors)
+- [ ] Lock (smart locks)
+- [ ] Media (speakers, displays)
+- [ ] Vacuum (robot vacuums)
+- [ ] Appliance (dishwashers, washers, etc.)
+- [ ] Energy (monitors, smart panels)
+- [ ] Camera
+- [ ] Doorbell
+- [ ] Hub (bridges, gateways)
+- [ ] Other
 
--
--
--
+**Capabilities** (check all that apply)
+- [ ] On/Off
+- [ ] Dimming
+- [ ] Color (RGB)
+- [ ] Color Temperature
+- [ ] Temperature Control
+- [ ] Humidity Sensing
+- [ ] Motion Detection
+- [ ] Door/Window Sensing
+- [ ] Energy Monitoring
+- [ ] Voice Control
+- [ ] Battery Powered
+- [ ] Mains Powered
 
-## Power Source
-- [ ] Battery
-- [ ] Mains (AC)
-- [ ] USB
-- [ ] PoE
-- [ ] Solar
-- [ ] Hybrid
+**Additional Information** (optional)
+Power Supply:
+Max Power (watts):
+IP Rating (e.g., IP65):
+Indoor/Outdoor:
+Home Assistant Integration:
 
-## Optional Details
+**Links** (optional)
+Manufacturer Page:
+Documentation:
+Purchase Link:
 
-**Physical Attributes:**
-- Form factor: (plug/bulb/strip/inline/wall_mounted/ceiling_mounted/portable)
-- IP Rating: (if applicable)
-- Indoor/Outdoor: (indoor/outdoor/both)
-
-**Energy:**
-- Max power (watts):
-- Standby power (watts):
-- Measures consumption: (yes/no)
-
-**Home Assistant Integrations:**
-(e.g., zha, zigbee2mqtt, hue, kasa, etc.)
-
--
--
-
-**Links:**
-- Manufacturer page:
-- Documentation:
-
-**Notes:**
-(Any quirks, setup tips, compatibility notes, or known issues)
-
----
-
-## Contribution Checklist
-- [ ] I've checked this device doesn't already exist in `devices/`
-- [ ] Model number and manufacturer are accurate
-- [ ] I'm willing to help maintain this entry if issues arise
-
-**Optional:** Paste YAML below if you've already created it!
-
-```yaml
-# Paste your YAML here
-```
+**Notes**
+<!-- Any additional details about the device, known issues, setup tips, etc. -->
