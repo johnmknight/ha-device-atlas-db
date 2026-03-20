@@ -6,7 +6,9 @@
   "maintainer": "switchbot-support",
   "date": "2026-03-20",
   "patterns": [
-    "switchbot hub"
+    "switchbot hub",
+    "hub3",
+    "hub 3"
   ],
   "examples": [
     "SwitchBot Hub 2",

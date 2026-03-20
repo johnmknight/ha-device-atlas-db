@@ -9,6 +9,7 @@
     "home assistant app",
     "plugin",
     "integration",
+    "hacs",
     "card-mod",
     "bubble card",
     "button-card"
