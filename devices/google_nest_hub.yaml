@@ -1,0 +1,16 @@
+# Google Nest Hub
+id: google_nest_hub
+manufacturer: Google Inc.
+model: Google Nest Hub
+product_name: Google Nest Hub
+category: media
+capabilities:
+  - media_player
+  - voice_assistant
+protocols:
+  - wifi
+power_source: mains
+ha_integrations:
+  - cast
+  - google_assistant
+last_updated: "2026-03-20"

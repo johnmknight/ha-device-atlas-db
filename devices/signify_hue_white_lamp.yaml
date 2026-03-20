@@ -1,0 +1,16 @@
+# Signify Hue White Lamp
+id: signify_hue_white_lamp
+manufacturer: Signify Netherlands B.V.
+model: Hue white lamp
+product_name: Philips Hue White Bulb
+category: lighting
+capabilities:
+  - on_off
+  - brightness
+protocols:
+  - zigbee
+power_source: mains
+ha_integrations:
+  - hue
+  - zha
+last_updated: "2026-03-20"

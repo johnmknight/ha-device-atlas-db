@@ -1,0 +1,16 @@
+# eero Max 7
+id: eero_max_7
+manufacturer: eero inc.
+model: eero Max 7
+product_name: eero Max 7 WiFi Router
+category: hub
+capabilities:
+  - router
+  - mesh_wifi
+protocols:
+  - ethernet
+  - wifi
+power_source: mains
+ha_integrations:
+  - eero
+last_updated: "2026-03-20"

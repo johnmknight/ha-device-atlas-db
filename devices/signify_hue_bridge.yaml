@@ -1,0 +1,15 @@
+# Signify Hue Bridge
+id: signify_hue_bridge
+manufacturer: Signify Netherlands B.V.
+model: Hue Bridge
+product_name: Philips Hue Bridge
+category: hub
+capabilities:
+  - bridge
+protocols:
+  - zigbee
+  - ethernet
+power_source: mains
+ha_integrations:
+  - hue
+last_updated: "2026-03-20"

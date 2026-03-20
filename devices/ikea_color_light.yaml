@@ -1,0 +1,18 @@
+# IKEA Color Light
+id: ikea_color_light
+manufacturer: IKEA of Sweden
+model: Color light
+product_name: IKEA Trådfri Color Bulb
+category: lighting
+capabilities:
+  - on_off
+  - brightness
+  - rgb_color
+  - color_temp
+protocols:
+  - zigbee
+power_source: mains
+ha_integrations:
+  - zha
+  - zigbee2mqtt
+last_updated: "2026-03-20"

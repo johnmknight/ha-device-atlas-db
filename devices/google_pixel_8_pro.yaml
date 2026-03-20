@@ -1,0 +1,18 @@
+# Google Pixel 8 Pro
+id: google_pixel_8_pro
+manufacturer: Google
+model: Pixel 8 Pro
+product_name: Google Pixel 8 Pro
+category: sensor
+capabilities:
+  - mobile_app
+  - location
+  - battery
+  - sensors
+protocols:
+  - wifi
+  - bluetooth
+power_source: battery
+ha_integrations:
+  - mobile_app
+last_updated: "2026-03-20"

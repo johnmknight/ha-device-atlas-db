@@ -1,0 +1,17 @@
+# Brother Printer
+id: brother_mfc_l2760dw
+manufacturer: Brother
+model: MFC-L2760DW
+product_name: Brother MFC-L2760DW Printer
+category: other
+capabilities:
+  - printing
+  - scanning
+protocols:
+  - wifi
+  - ethernet
+power_source: mains
+ha_integrations:
+  - brother
+  - ipp
+last_updated: "2026-03-20"

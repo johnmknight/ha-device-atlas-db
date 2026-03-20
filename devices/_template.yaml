@@ -1,74 +1,33 @@
-# Device Template
-# Copy this file to devices/manufacturer_model.yaml and fill in the details
-# Required fields are marked with *
+# Device Entry Template
+# Copy this file to create new device entries
+# Replace all placeholder values with actual device information
 
-# Basic Information (REQUIRED)
-id: manufacturer_model*  # Slug format: lowercase, underscores
-manufacturer: ""*        # Company name
-model: ""*              # Model number/identifier
-product_name: ""        # Marketing name
-category: ""*           # See schema for valid categories
-subcategory: ""         # More specific classification
+id: manufacturer_model_slug  # Lowercase, underscores, unique identifier
+manufacturer: Manufacturer Name
+model: Model Number or Name
+product_name: Full Product Marketing Name
+category: category  # lighting, climate, security, sensor, switch, cover, lock, media, vacuum, appliance, energy, camera, doorbell, hub, other
 
-# Capabilities (REQUIRED)
-capabilities:*          # What can this device do?
-  - ""                 # e.g., brightness, motion_detection, temperature
+capabilities:
+  - capability_1
+  - capability_2
+  # Common: on_off, brightness, rgb_color, color_temp, temperature_control, etc.
 
-# Connectivity
-protocols:             # Communication protocols
-  - ""                # wifi, zigbee, zwave, matter, thread, bluetooth, ethernet
+protocols:
+  - protocol_1
+  # wifi, zigbee, zwave, matter, thread, bluetooth, ethernet, proprietary
 
-power_source: ""      # battery, mains, usb, poe, solar, hybrid
+power_source: mains  # or battery, solar, usb
 
-# Physical Attributes (Optional but recommended)
-physical_attributes:
-  form_factor: ""                    # plug, bulb, strip, wall_mounted, etc.
-  dimensions_mm:
-    width: 0
-    height: 0
-    depth: 0
-  weight_grams: 0
-  indoor_outdoor: ""                 # indoor, outdoor, both
-  ip_rating: ""                      # e.g., IP65
+physical_attributes:  # Optional
+  form_factor: device_type
+  indoor_outdoor: indoor  # or outdoor, both
 
-# Energy (Optional)
-energy:
-  max_power_watts: 0
-  standby_power_watts: 0
-  voltage: ""                        # e.g., "120V AC"
+energy:  # Optional
+  max_power_watts: 10
   measures_consumption: false
 
-# Home Assistant (Recommended)
-ha_integrations:                     # Which integrations support this?
-  - ""                               # e.g., zha, zigbee2mqtt, hue
+ha_integrations:
+  - integration_name
 
-# Certifications (Optional)
-certifications:
-  - ""                               # UL, CE, Energy Star, etc.
-
-# Lifecycle (Optional)
-lifecycle:
-  announced: ""                      # YYYY-MM-DD
-  released: ""                       # YYYY-MM-DD
-  discontinued: ""                   # YYYY-MM-DD
-  eol_date: ""                       # YYYY-MM-DD
-
-# Firmware (Optional)
-firmware:
-  current_version: ""
-  update_mechanism: ""               # ota, usb, manual, none
-  known_issues:
-    - version: ""
-      description: ""
-      severity: ""                   # critical, high, medium, low
-
-# Links (Optional)
-links:
-  manufacturer_page: ""
-  documentation: ""
-  community_thread: ""
-
-# Additional Info
-notes: ""                            # Quirks, tips, compatibility notes
-contributed_by: ""                   # Your GitHub username
-last_updated: "YYYY-MM-DD"*         # Today's date
+last_updated: "YYYY-MM-DD"

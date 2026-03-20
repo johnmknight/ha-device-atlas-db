@@ -1,0 +1,18 @@
+# Signify Hue Color Lamp
+id: signify_hue_color_lamp
+manufacturer: Signify Netherlands B.V.
+model: Hue color lamp
+product_name: Philips Hue Color Bulb
+category: lighting
+capabilities:
+  - on_off
+  - brightness
+  - rgb_color
+  - color_temp
+protocols:
+  - zigbee
+power_source: mains
+ha_integrations:
+  - hue
+  - zha
+last_updated: "2026-03-20"

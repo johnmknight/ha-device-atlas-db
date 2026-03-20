@@ -1,0 +1,14 @@
+# Deako Smart Switch
+id: deako_smart
+manufacturer: Deako
+model: smart
+product_name: Deako Smart Switch
+category: switch
+capabilities:
+  - on_off
+protocols:
+  - wifi
+power_source: mains
+ha_integrations:
+  - deako
+last_updated: "2026-03-20"
