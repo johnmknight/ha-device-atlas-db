@@ -23,7 +23,10 @@ def load_atlas_devices(devices_dir: Path) -> Dict[str, dict]:
     """Load all device entries from YAML files."""
     atlas = {}
     for yaml_file in devices_dir.glob("*.yaml"):
-        with open(yaml_file, 'r', encoding='utf-8') as f:
+        # Skip template files
+        if yaml_file.stem.startswith('_'):
+            continue
+        with open(yaml_file, 'r', encoding='utf-8', errors='ignore') as f:
             device = yaml.safe_load(f)
             if device and 'id' in device:
                 atlas[device['id']] = device
@@ -31,20 +34,44 @@ def load_atlas_devices(devices_dir: Path) -> Dict[str, dict]:
 
 
 def fetch_ha_devices(ha_url: str, token: str) -> List[dict]:
-    """Fetch all devices from Home Assistant REST API."""
-    headers = {
-        "Authorization": f"Bearer {token}",
-        "Content-Type": "application/json"
-    }
+    """Fetch all devices from Home Assistant WebSocket API."""
+    import websocket
+    import json as json_lib
     
-    url = f"{ha_url.rstrip('/')}/api/config/device_registry/list"
+    # Convert HTTP URL to WebSocket URL
+    ws_url = ha_url.replace('http://', 'ws://').replace('https://', 'wss://').rstrip('/') + '/api/websocket'
     
     try:
-        response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
-        return response.json()
-    except requests.exceptions.RequestException as e:
-        print(f"Error fetching devices from HA: {e}", file=sys.stderr)
+        ws = websocket.create_connection(ws_url, timeout=10)
+        
+        # Receive auth_required message
+        auth_required = json_lib.loads(ws.recv())
+        if auth_required.get('type') != 'auth_required':
+            raise Exception(f"Expected auth_required, got: {auth_required}")
+        
+        # Send auth message
+        ws.send(json_lib.dumps({"type": "auth", "access_token": token}))
+        
+        # Receive auth response
+        auth_result = json_lib.loads(ws.recv())
+        if auth_result.get('type') != 'auth_ok':
+            raise Exception(f"Authentication failed: {auth_result}")
+        
+        # Request device registry list
+        ws.send(json_lib.dumps({"id": 1, "type": "config/device_registry/list"}))
+        
+        # Receive device list
+        response = json_lib.loads(ws.recv())
+        
+        ws.close()
+        
+        if not response.get('success'):
+            raise Exception(f"Device list request failed: {response}")
+        
+        return response.get('result', [])
+        
+    except Exception as e:
+        print(f"Error fetching devices from HA WebSocket: {e}", file=sys.stderr)
         sys.exit(1)
 
 
@@ -64,9 +91,9 @@ def match_device(ha_device: dict, atlas: Dict[str, dict]) -> Optional[dict]:
     
     Returns: (atlas_device, confidence_score) or None
     """
-    ha_manufacturer = ha_device.get('manufacturer', '').strip()
-    ha_model = ha_device.get('model', '').strip()
-    ha_name = ha_device.get('name', '').strip()
+    ha_manufacturer = (ha_device.get('manufacturer') or '').strip()
+    ha_model = (ha_device.get('model') or '').strip()
+    ha_name = (ha_device.get('name') or '').strip()
     
     if not ha_manufacturer:
         return None
@@ -75,8 +102,8 @@ def match_device(ha_device: dict, atlas: Dict[str, dict]) -> Optional[dict]:
     best_score = 0.0
     
     for device_id, atlas_device in atlas.items():
-        atlas_mfr = atlas_device.get('manufacturer', '').strip()
-        atlas_model = atlas_device.get('model', '').strip()
+        atlas_mfr = str(atlas_device.get('manufacturer', '')).strip()
+        atlas_model = str(atlas_device.get('model', '')).strip()
         
         # Strategy 1: Exact match
         if (ha_manufacturer.lower() == atlas_mfr.lower() and 
@@ -146,20 +173,23 @@ def main():
                 'confidence': match_result['confidence'],
                 'match_type': match_result['match_type']
             })
-            print(f"✓ {ha_device.get('name', 'Unknown')} → {match_result['device']['product_name']} "
+            print(f"[MATCH] {ha_device.get('name', 'Unknown')} -> {match_result['device']['product_name']} "
                   f"({match_result['confidence']:.2f}, {match_result['match_type']})")
         else:
             unmatched.append(ha_device)
-            print(f"✗ {ha_device.get('name', 'Unknown')} ({ha_device.get('manufacturer', 'Unknown')} "
-                  f"{ha_device.get('model', 'Unknown')}) - NO MATCH")
+            print(f"[NO MATCH] {ha_device.get('name', 'Unknown')} ({ha_device.get('manufacturer', 'Unknown')} "
+                  f"{ha_device.get('model', 'Unknown')})")
     
     # Summary
     print(f"\n{'='*60}")
     print(f"SUMMARY")
     print(f"{'='*60}")
     print(f"Total devices: {len(ha_devices)}")
-    print(f"Matched: {len(matches)} ({len(matches)/len(ha_devices)*100:.1f}%)")
-    print(f"Unmatched: {len(unmatched)} ({len(unmatched)/len(ha_devices)*100:.1f}%)")
+    if ha_devices:
+        print(f"Matched: {len(matches)} ({len(matches)/len(ha_devices)*100:.1f}%)")
+        print(f"Unmatched: {len(unmatched)} ({len(unmatched)/len(ha_devices)*100:.1f}%)")
+    else:
+        print("No devices found in Home Assistant")
     
     # Output JSON if requested
     if args.output:
