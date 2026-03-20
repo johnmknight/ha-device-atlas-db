@@ -1,0 +1,36 @@
+id: zooz_zen15
+manufacturer: Zooz
+model: ZEN15
+product_name: Z-Wave Plus Power Switch
+category: switch
+subcategory: power_outlet
+capabilities:
+- on_off
+- energy_monitoring
+- overload_protection
+- scene_control
+protocols:
+- zwave
+power_source: mains
+physical_attributes:
+  form_factor: inline
+  dimensions_mm:
+    width: 64
+    height: 114
+    depth: 51
+  weight_grams: 161
+  indoor_outdoor: indoor
+energy:
+  max_power_watts: 1800
+  measures_consumption: true
+ha_integrations:
+- zwave_js
+certifications:
+- Z-Wave Plus
+- UL
+lifecycle:
+  released: '2018-09-01'
+firmware:
+  update_mechanism: ota
+notes: Real-time power reporting. USB charging port.
+last_updated: '2026-03-20'

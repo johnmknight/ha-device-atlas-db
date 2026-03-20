@@ -1,0 +1,36 @@
+id: inovelli_red_dimmer
+manufacturer: Inovelli
+model: LZW31-SN
+product_name: Red Series Dimmer
+category: switch
+subcategory: dimmer
+capabilities:
+- dimming
+- on_off
+- scene_control
+- led_notifications
+protocols:
+- zwave
+power_source: mains
+physical_attributes:
+  form_factor: wall_mounted
+  dimensions_mm:
+    width: 42
+    height: 70
+    depth: 29
+  weight_grams: 48
+  indoor_outdoor: indoor
+energy:
+  max_power_watts: 500
+  measures_consumption: true
+ha_integrations:
+- zwave_js
+certifications:
+- Z-Wave Plus
+- UL
+lifecycle:
+  released: '2019-04-01'
+firmware:
+  update_mechanism: ota
+notes: Programmable LED bar. Supports advanced scene control via multi-tap.
+last_updated: '2026-03-20'

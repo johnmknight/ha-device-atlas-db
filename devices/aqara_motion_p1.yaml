@@ -1,0 +1,32 @@
+id: aqara_motion_p1
+manufacturer: Aqara
+model: MS-S02
+product_name: Motion Sensor P1
+category: sensor
+subcategory: motion
+capabilities:
+- motion_detection
+- light_level
+protocols:
+- zigbee
+power_source: battery
+physical_attributes:
+  form_factor: portable
+  dimensions_mm:
+    width: 32
+    height: 32
+    depth: 28
+  weight_grams: 17
+  indoor_outdoor: indoor
+  ip_rating: IP54
+ha_integrations:
+- zha
+- zigbee2mqtt
+certifications:
+- Zigbee 3.0
+lifecycle:
+  released: '2022-04-01'
+firmware:
+  update_mechanism: ota
+notes: CR2450 battery lasts ~2 years. 170° detection angle.
+last_updated: '2026-03-20'

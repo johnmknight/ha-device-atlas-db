@@ -1,0 +1,33 @@
+id: yale_assure_lock_sl
+manufacturer: Yale
+model: YRD256
+product_name: Assure Lock SL
+category: lock
+subcategory: deadbolt
+capabilities:
+- lock_unlock
+- keypad_entry
+- auto_lock
+- tamper_alert
+protocols:
+- zwave
+power_source: battery
+physical_attributes:
+  form_factor: wall_mounted
+  dimensions_mm:
+    width: 71
+    height: 151
+    depth: 76
+  weight_grams: 680
+  indoor_outdoor: indoor
+ha_integrations:
+- zwave_js
+certifications:
+- ANSI/BHMA
+- Z-Wave Plus
+lifecycle:
+  released: '2017-06-01'
+firmware:
+  update_mechanism: ota
+notes: Battery life approximately 1 year. Supports up to 25 user codes.
+last_updated: '2026-03-20'

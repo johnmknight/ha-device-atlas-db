@@ -1,0 +1,31 @@
+id: ring_contact_sensor_gen2
+manufacturer: Ring
+model: 4AK1S9-0EN0
+product_name: Alarm Contact Sensor (2nd Gen)
+category: sensor
+subcategory: contact
+capabilities:
+- contact_detection
+- tamper_alert
+protocols:
+- zwave
+power_source: battery
+physical_attributes:
+  form_factor: wall_mounted
+  dimensions_mm:
+    width: 25
+    height: 76
+    depth: 14
+  weight_grams: 22
+  indoor_outdoor: both
+ha_integrations:
+- zwave_js
+- ring
+certifications:
+- Z-Wave Plus
+lifecycle:
+  released: '2020-10-01'
+firmware:
+  update_mechanism: ota
+notes: CR2032 battery. Water-resistant for outdoor use.
+last_updated: '2026-03-20'

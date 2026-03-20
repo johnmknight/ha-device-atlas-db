@@ -1,0 +1,32 @@
+id: chamberlain_myq
+manufacturer: Chamberlain
+model: MYQ-G0401
+product_name: myQ Smart Garage Hub
+category: cover
+subcategory: garage_door
+capabilities:
+- open_close
+- position_reporting
+- obstruction_detection
+protocols:
+- wifi
+power_source: mains
+physical_attributes:
+  form_factor: wall_mounted
+  dimensions_mm:
+    width: 89
+    height: 89
+    depth: 25
+  weight_grams: 113
+  indoor_outdoor: indoor
+ha_integrations:
+- myq
+certifications:
+- FCC
+- UL
+lifecycle:
+  released: '2020-01-01'
+firmware:
+  update_mechanism: ota
+notes: Requires myQ cloud subscription. Works with Security+ 2.0 openers.
+last_updated: '2026-03-20'

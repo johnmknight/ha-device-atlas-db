@@ -1,0 +1,37 @@
+id: roborock_s7
+manufacturer: Roborock
+model: S7
+product_name: S7 Robot Vacuum
+category: vacuum
+subcategory: robot_vacuum
+capabilities:
+- vacuum
+- mop
+- room_mapping
+- zone_cleaning
+- no_go_zones
+protocols:
+- wifi
+power_source: battery
+physical_attributes:
+  form_factor: portable
+  dimensions_mm:
+    width: 353
+    height: 96
+    depth: 353
+  weight_grams: 4700
+  indoor_outdoor: indoor
+energy:
+  max_power_watts: 68
+ha_integrations:
+- xiaomi_miio
+- roborock
+certifications:
+- FCC
+- CE
+lifecycle:
+  released: '2021-03-01'
+firmware:
+  update_mechanism: ota
+notes: Sonic mopping technology. 180 min runtime. LIDAR navigation.
+last_updated: '2026-03-20'

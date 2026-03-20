@@ -1,0 +1,74 @@
+# Device Template
+# Copy this file to devices/manufacturer_model.yaml and fill in the details
+# Required fields are marked with *
+
+# Basic Information (REQUIRED)
+id: manufacturer_model*  # Slug format: lowercase, underscores
+manufacturer: ""*        # Company name
+model: ""*              # Model number/identifier
+product_name: ""        # Marketing name
+category: ""*           # See schema for valid categories
+subcategory: ""         # More specific classification
+
+# Capabilities (REQUIRED)
+capabilities:*          # What can this device do?
+  - ""                 # e.g., brightness, motion_detection, temperature
+
+# Connectivity
+protocols:             # Communication protocols
+  - ""                # wifi, zigbee, zwave, matter, thread, bluetooth, ethernet
+
+power_source: ""      # battery, mains, usb, poe, solar, hybrid
+
+# Physical Attributes (Optional but recommended)
+physical_attributes:
+  form_factor: ""                    # plug, bulb, strip, wall_mounted, etc.
+  dimensions_mm:
+    width: 0
+    height: 0
+    depth: 0
+  weight_grams: 0
+  indoor_outdoor: ""                 # indoor, outdoor, both
+  ip_rating: ""                      # e.g., IP65
+
+# Energy (Optional)
+energy:
+  max_power_watts: 0
+  standby_power_watts: 0
+  voltage: ""                        # e.g., "120V AC"
+  measures_consumption: false
+
+# Home Assistant (Recommended)
+ha_integrations:                     # Which integrations support this?
+  - ""                               # e.g., zha, zigbee2mqtt, hue
+
+# Certifications (Optional)
+certifications:
+  - ""                               # UL, CE, Energy Star, etc.
+
+# Lifecycle (Optional)
+lifecycle:
+  announced: ""                      # YYYY-MM-DD
+  released: ""                       # YYYY-MM-DD
+  discontinued: ""                   # YYYY-MM-DD
+  eol_date: ""                       # YYYY-MM-DD
+
+# Firmware (Optional)
+firmware:
+  current_version: ""
+  update_mechanism: ""               # ota, usb, manual, none
+  known_issues:
+    - version: ""
+      description: ""
+      severity: ""                   # critical, high, medium, low
+
+# Links (Optional)
+links:
+  manufacturer_page: ""
+  documentation: ""
+  community_thread: ""
+
+# Additional Info
+notes: ""                            # Quirks, tips, compatibility notes
+contributed_by: ""                   # Your GitHub username
+last_updated: "YYYY-MM-DD"*         # Today's date

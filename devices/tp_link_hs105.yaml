@@ -1,0 +1,35 @@
+id: tp_link_hs105
+manufacturer: TP-Link
+model: HS105
+product_name: Kasa Smart Plug Mini
+category: switch
+subcategory: smart_plug
+capabilities:
+- on_off
+- scheduling
+protocols:
+- wifi
+power_source: mains
+physical_attributes:
+  form_factor: plug
+  dimensions_mm:
+    width: 44
+    height: 69
+    depth: 37
+  weight_grams: 56
+  indoor_outdoor: indoor
+energy:
+  max_power_watts: 1800
+  measures_consumption: false
+ha_integrations:
+- tplink
+- kasa
+certifications:
+- FCC
+- UL
+lifecycle:
+  released: '2017-11-01'
+firmware:
+  update_mechanism: ota
+notes: No energy monitoring. Compact design fits tight spaces.
+last_updated: '2026-03-20'

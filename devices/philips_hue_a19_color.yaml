@@ -1,0 +1,42 @@
+# Philips Hue White and Color Ambiance A19
+id: philips_hue_a19_color
+manufacturer: Signify
+model: 548727
+product_name: Hue White and Color Ambiance A19
+category: lighting
+subcategory: smart_bulb
+capabilities:
+  - brightness
+  - color_temp
+  - rgb_color
+  - on_off
+protocols:
+  - zigbee
+power_source: mains
+physical_attributes:
+  form_factor: bulb
+  dimensions_mm:
+    width: 62
+    height: 110
+    depth: 62
+  weight_grams: 85
+  indoor_outdoor: indoor
+energy:
+  max_power_watts: 9.5
+  voltage: "120V AC"
+  measures_consumption: false
+ha_integrations:
+  - hue
+  - zha
+  - zigbee2mqtt
+certifications:
+  - UL
+  - Energy Star
+lifecycle:
+  released: "2016-10-04"
+firmware:
+  update_mechanism: ota
+links:
+  manufacturer_page: https://www.philips-hue.com/
+notes: "Requires Hue Bridge for full color range. Direct Zigbee pairing reduces feature set."
+last_updated: "2026-03-20"

@@ -1,0 +1,167 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ha-device-atlas.org/schema/device-v1.json",
+  "title": "HA Device Atlas Entry",
+  "description": "Semantic metadata for a Home Assistant compatible device",
+  "type": "object",
+  "required": ["id", "manufacturer", "model", "category", "capabilities"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Unique identifier (manufacturer_model slug format)"
+    },
+    "manufacturer": {
+      "type": "string",
+      "description": "Device manufacturer name"
+    },
+    "model": {
+      "type": "string",
+      "description": "Model number or identifier"
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Marketing/commercial product name"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "climate",
+        "lighting",
+        "security",
+        "sensor",
+        "switch",
+        "cover",
+        "lock",
+        "media",
+        "vacuum",
+        "appliance",
+        "energy",
+        "camera",
+        "doorbell",
+        "hub",
+        "other"
+      ],
+      "description": "Primary device category"
+    },
+    "subcategory": {
+      "type": "string",
+      "description": "More specific classification within category"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of device capabilities (e.g., temperature_control, brightness, motion_detection)"
+    },
+    "protocols": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["wifi", "zigbee", "zwave", "bluetooth", "matter", "thread", "ethernet", "proprietary"]
+      },
+      "description": "Communication protocols supported"
+    },
+    "power_source": {
+      "type": "string",
+      "enum": ["battery", "mains", "usb", "poe", "solar", "hybrid"],
+      "description": "Primary power source"
+    },
+    "physical_attributes": {
+      "type": "object",
+      "properties": {
+        "form_factor": {
+          "type": "string",
+          "enum": ["plug", "bulb", "strip", "inline", "wall_mounted", "ceiling_mounted", "portable", "rack_mounted", "embedded"]
+        },
+        "dimensions_mm": {
+          "type": "object",
+          "properties": {
+            "width": {"type": "number"},
+            "height": {"type": "number"},
+            "depth": {"type": "number"}
+          }
+        },
+        "weight_grams": {
+          "type": "number"
+        },
+        "indoor_outdoor": {
+          "type": "string",
+          "enum": ["indoor", "outdoor", "both"]
+        },
+        "ip_rating": {
+          "type": "string",
+          "pattern": "^IP[0-9]{2}$"
+        }
+      }
+    },
+    "energy": {
+      "type": "object",
+      "properties": {
+        "max_power_watts": {"type": "number"},
+        "standby_power_watts": {"type": "number"},
+        "voltage": {"type": "string"},
+        "measures_consumption": {"type": "boolean"}
+      }
+    },
+    "ha_integrations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "HA integration names that support this device"
+    },
+    "certifications": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Regulatory/industry certifications (e.g., UL, CE, Energy Star)"
+    },
+    "lifecycle": {
+      "type": "object",
+      "properties": {
+        "announced": {"type": "string", "format": "date"},
+        "released": {"type": "string", "format": "date"},
+        "discontinued": {"type": "string", "format": "date"},
+        "eol_date": {"type": "string", "format": "date"}
+      }
+    },
+    "firmware": {
+      "type": "object",
+      "properties": {
+        "current_version": {"type": "string"},
+        "update_mechanism": {"type": "string", "enum": ["ota", "usb", "manual", "none"]},
+        "known_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "version": {"type": "string"},
+              "description": {"type": "string"},
+              "severity": {"type": "string", "enum": ["critical", "high", "medium", "low"]}
+            }
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "manufacturer_page": {"type": "string", "format": "uri"},
+        "documentation": {"type": "string", "format": "uri"},
+        "community_thread": {"type": "string", "format": "uri"}
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes, quirks, or setup tips"
+    },
+    "contributed_by": {
+      "type": "string",
+      "description": "GitHub username of contributor"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of last schema update"
+    }
+  }
+}

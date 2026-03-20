@@ -1,0 +1,35 @@
+id: sonos_one_sl
+manufacturer: Sonos
+model: ONESLUS1
+product_name: One SL
+category: media
+subcategory: smart_speaker
+capabilities:
+- media_playback
+- grouping
+- airplay2
+protocols:
+- wifi
+- ethernet
+power_source: mains
+physical_attributes:
+  form_factor: portable
+  dimensions_mm:
+    width: 119
+    height: 161
+    depth: 119
+  weight_grams: 1850
+  indoor_outdoor: indoor
+energy:
+  max_power_watts: 10
+ha_integrations:
+- sonos
+certifications:
+- FCC
+- CE
+lifecycle:
+  released: '2019-09-01'
+firmware:
+  update_mechanism: ota
+notes: No microphone. Designed as stereo pair or surround speakers.
+last_updated: '2026-03-20'

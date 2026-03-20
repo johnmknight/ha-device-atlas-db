@@ -1,0 +1,34 @@
+id: sensibo_elements
+manufacturer: Sensibo
+model: SKY-ELEM-001
+product_name: Sensibo Elements
+category: sensor
+subcategory: air_quality
+capabilities:
+- temperature
+- humidity
+- tvoc
+- pm25
+- co2_estimation
+protocols:
+- wifi
+power_source: usb
+physical_attributes:
+  form_factor: portable
+  dimensions_mm:
+    width: 78
+    height: 78
+    depth: 35
+  weight_grams: 140
+  indoor_outdoor: indoor
+ha_integrations:
+- sensibo
+certifications:
+- FCC
+- CE
+lifecycle:
+  released: '2021-06-01'
+firmware:
+  update_mechanism: ota
+notes: Integrates with AC controllers for automated air quality management.
+last_updated: '2026-03-20'
