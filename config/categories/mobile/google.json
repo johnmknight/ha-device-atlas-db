@@ -1,0 +1,15 @@
+{
+  "category": "mobile",
+  "manufacturer": "Google",
+  "priority": 60,
+  "version": "1.0",
+  "maintainer": "google-support",
+  "date": "2026-03-20",
+  "patterns": [
+    "pixel"
+  ],
+  "examples": [
+    "Google Pixel 8 Pro",
+    "Google Pixel 9"
+  ]
+}

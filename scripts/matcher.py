@@ -19,6 +19,56 @@ import yaml
 from difflib import SequenceMatcher
 
 
+def load_filters(config_dir: Path) -> List[str]:
+    """Load all filter patterns from JSON files in config/filters/."""
+    filters = []
+    filters_dir = config_dir / 'filters'
+    
+    if not filters_dir.exists():
+        return []
+    
+    for json_file in filters_dir.glob('*.json'):
+        try:
+            with open(json_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+                filters.extend(data.get('patterns', []))
+        except Exception as e:
+            print(f"Warning: Failed to load filter {json_file.name}: {e}", file=sys.stderr)
+    
+    return filters
+
+
+def load_category_patterns(config_dir: Path) -> List[Dict]:
+    """Load all category patterns from JSON files in config/categories/."""
+    categories = []
+    categories_dir = config_dir / 'categories'
+    
+    if not categories_dir.exists():
+        return []
+    
+    # Load all JSON files recursively
+    for json_file in categories_dir.glob('**/*.json'):
+        try:
+            with open(json_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+                
+                # Get category name from data or parent directory
+                category_name = data.get('category', json_file.parent.name)
+                
+                categories.append({
+                    'name': category_name,
+                    'patterns': data.get('patterns', []),
+                    'priority': data.get('priority', 50),
+                    'source_file': json_file.name,
+                    'manufacturer': data.get('manufacturer', 'generic')
+                })
+        except Exception as e:
+            print(f"Warning: Failed to load category {json_file.name}: {e}", file=sys.stderr)
+    
+    # Sort by priority (higher first)
+    return sorted(categories, key=lambda x: x['priority'], reverse=True)
+
+
 def load_atlas_devices(devices_dir: Path) -> Dict[str, dict]:
     """Load all device entries from YAML files."""
     atlas = {}
@@ -82,9 +132,9 @@ def fuzzy_match_score(s1: str, s2: str) -> float:
 
 
 
-def is_physical_device(ha_device: dict) -> bool:
+def is_physical_device(ha_device: dict, filter_patterns: List[str]) -> bool:
     """
-    Filter out non-physical devices (system components, apps, integrations, plugins).
+    Filter out non-physical devices using loaded filter patterns.
     
     Returns True if device appears to be actual hardware, False if it's software/virtual.
     """
@@ -95,52 +145,9 @@ def is_physical_device(ha_device: dict) -> bool:
     # Combine all fields for pattern matching
     combined = f"{manufacturer} {model} {name}".lower()
     
-    # NON-DEVICE PATTERNS (system components, apps, services, integrations)
-    non_device_patterns = [
-        # Home Assistant system components
-        'home assistant core',
-        'home assistant supervisor',
-        'home assistant host',
-        'home assistant operating system',
-        'home assistant backup',
-        'homebridge',
-        
-        # Apps, plugins, and add-ons
-        'official apps',
-        'home assistant app',
-        'plugin',
-        'integration',
-        'hacs',
-        'card-mod',
-        'bubble card',
-        'button-card',
-        
-        # Services and servers
-        'samba share',
-        'file editor',
-        'matter server',
-        'mosquitto broker',
-        'terminal & ssh',
-        'advanced ssh',
-        
-        # Virtual integrations
-        'forecast',
-        'google translate tts',
-        'system monitor',
-        'met.no',
-        
-        # Network/Bluetooth adapters (not consumer devices)
-        'bcm43438-bt',  # Raspberry Pi Bluetooth
-        'hci0',
-        
-        # Virtual/abstract entities
-        'sun',  # Sun integration
-        ' room',  # Philips Hue rooms (virtual groupings)
-    ]
-    
-    # Check if combined text contains any non-device pattern
-    for pattern in non_device_patterns:
-        if pattern in combined:
+    # Check against loaded filter patterns
+    for pattern in filter_patterns:
+        if pattern.lower() in combined:
             return False
     
     # Special case: Manufacturer is None or empty -> likely not a physical device
@@ -151,17 +158,11 @@ def is_physical_device(ha_device: dict) -> bool:
     return True
 
 
-def infer_device_category(ha_device: dict) -> Optional[str]:
+def infer_device_category(ha_device: dict, category_data: List[Dict]) -> Optional[str]:
     """
-    Infer device category from name, model, and manufacturer strings.
+    Infer device category using loaded category patterns.
     
-    Uses pattern matching on common keywords to categorize devices before matching.
-    This helps with:
-    - Category-specific matching strategies
-    - Pre-populating atlas contributions
-    - Better UI grouping
-    
-    Returns: category string (lighting, hub, climate, etc.) or None
+    Returns: category string or None
     """
     name = (ha_device.get('name') or '').lower()
     model = (ha_device.get('model') or '').lower()
@@ -170,33 +171,11 @@ def infer_device_category(ha_device: dict) -> Optional[str]:
     # Combine all fields for pattern matching
     combined = f"{name} {model} {manufacturer}"
     
-    # CATEGORY PATTERNS (ordered by specificity - more specific first)
-    category_patterns = {
-        'display': ['display', 'nest hub', 'echo show', 'smart display', 'screen', 'touchscreen'],
-        'doorbell': ['doorbell', 'video doorbell', 'ring doorbell'],
-        'hub': ['hub', 'bridge', 'gateway', 'coordinator'],
-        'vacuum': ['vacuum', 'robotic cleaner', 'robot cleaner'],
-        'mobile': ['phone', 'iphone', 'pixel', 'galaxy', 'smartphone', 'ipad', 'tablet', 'kindle'],
-        'climate': ['thermostat', 'hvac', 'temperature control', 'climate', 'heating', 'cooling', 'nest learning'],
-        'lock': ['lock', 'deadbolt', 'smart lock', 'door lock'],
-        'camera': ['camera', 'webcam', 'security camera', 'surveillance'],
-        'switch': ['switch', 'smart switch', 'light switch', 'wall switch', 'deako'],
-        'lighting': ['bulb', 'light', 'lamp', 'strip', 'led', 'hue white', 'hue color', 'tradfri', 'philips hue'],
-        'speaker': ['speaker', 'echo', 'alexa', 'google home', 'nest audio', 'homepod', 'sonos'],
-        'sensor': ['sensor', 'motion sensor', 'door sensor', 'window sensor', 'temperature sensor', 'humidity sensor', 'leak detector'],
-        'router': ['router', 'wifi router', 'mesh router', 'eero', 'orbi', 'access point', 'wifi system'],
-        'printer': ['printer', 'laserjet', 'inkjet', 'laser printer', 'all-in-one', 'mfc-', 'dcp-', 'hl-l'],
-        'appliance': ['washer', 'dryer', 'dishwasher', 'refrigerator', 'oven', 'microwave', 'coffee maker'],
-        'outlet': ['outlet', 'smart plug', 'power strip', 'socket'],
-        'garage': ['garage door', 'garage opener', 'myq'],
-        'valve': ['valve', 'water valve', 'gas valve', 'shutoff'],
-    }
-    
-    # Check patterns in order
-    for category, patterns in category_patterns.items():
-        for pattern in patterns:
-            if pattern in combined:
-                return category
+    # Check patterns in priority order (already sorted by load_category_patterns)
+    for category_info in category_data:
+        for pattern in category_info['patterns']:
+            if pattern.lower() in combined:
+                return category_info['name']
     
     # If no pattern matched, return None (unknown category)
     return None
@@ -264,6 +243,14 @@ def main():
     
     args = parser.parse_args()
     
+    # Load configuration files
+    config_dir = Path(__file__).parent.parent / 'config'
+    
+    print(f"Loading configuration from {config_dir}...")
+    filter_patterns = load_filters(config_dir)
+    category_data = load_category_patterns(config_dir)
+    print(f"Loaded {len(filter_patterns)} filter patterns and {len(category_data)} category files")
+    
     # Load atlas
     devices_dir = Path(__file__).parent / args.devices_dir
     if not devices_dir.exists():
@@ -280,7 +267,7 @@ def main():
     print(f"Found {len(ha_devices)} devices in Home Assistant")
 
     # Filter out non-physical devices
-    physical_devices = [d for d in ha_devices if is_physical_device(d)]
+    physical_devices = [d for d in ha_devices if is_physical_device(d, filter_patterns)]
     filtered_count = len(ha_devices) - len(physical_devices)
     print(f"Filtered out {filtered_count} non-physical devices (apps, integrations, system components)")
     print(f"Physical devices to match: {len(physical_devices)}")
@@ -294,7 +281,7 @@ def main():
     
     for ha_device in ha_devices:
         # Infer device category
-        inferred_category = infer_device_category(ha_device)
+        inferred_category = infer_device_category(ha_device, category_data)
         
         match_result = match_device(ha_device, atlas)
         

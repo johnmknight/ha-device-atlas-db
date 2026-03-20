@@ -1,0 +1,15 @@
+{
+  "category": "lock",
+  "manufacturer": "Kwikset",
+  "priority": 60,
+  "version": "1.0",
+  "maintainer": "kwikset-support",
+  "date": "2026-03-20",
+  "patterns": [
+    "kwikset",
+    "home connect 620"
+  ],
+  "examples": [
+    "Kwikset Home Connect 620 Smart Lock"
+  ]
+}

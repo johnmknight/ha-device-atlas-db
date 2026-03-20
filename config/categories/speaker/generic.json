@@ -1,0 +1,21 @@
+{
+  "category": "speaker",
+  "manufacturer": "generic",
+  "priority": 50,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-03-20",
+  "patterns": [
+    "speaker",
+    "echo",
+    "alexa",
+    "google home",
+    "nest audio",
+    "homepod",
+    "sonos"
+  ],
+  "examples": [
+    "Amazon Echo Dot",
+    "Sonos One"
+  ]
+}

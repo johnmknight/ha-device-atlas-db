@@ -1,0 +1,19 @@
+{
+  "category": "lighting",
+  "manufacturer": "generic",
+  "priority": 50,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-03-20",
+  "patterns": [
+    "bulb",
+    "light",
+    "lamp",
+    "strip",
+    "led"
+  ],
+  "examples": [
+    "Smart LED Bulb",
+    "WiFi Light Strip"
+  ]
+}

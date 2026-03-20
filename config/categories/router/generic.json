@@ -1,0 +1,20 @@
+{
+  "category": "router",
+  "manufacturer": "generic",
+  "priority": 50,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-03-20",
+  "patterns": [
+    "router",
+    "wifi router",
+    "mesh router",
+    "orbi",
+    "access point",
+    "wifi system"
+  ],
+  "examples": [
+    "Netgear Orbi",
+    "TP-Link Deco"
+  ]
+}

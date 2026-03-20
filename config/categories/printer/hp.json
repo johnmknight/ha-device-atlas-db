@@ -1,0 +1,20 @@
+{
+  "category": "printer",
+  "manufacturer": "HP",
+  "priority": 50,
+  "version": "1.0",
+  "maintainer": "hp-support",
+  "date": "2026-03-20",
+  "patterns": [
+    "laserjet",
+    "officejet",
+    "deskjet",
+    "envy",
+    "pagewide"
+  ],
+  "examples": [
+    "HP LaserJet M14-M17",
+    "HP OfficeJet Pro 9015",
+    "HP DeskJet 2700"
+  ]
+}

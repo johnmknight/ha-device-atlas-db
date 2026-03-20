@@ -1,0 +1,15 @@
+{
+  "category": "router",
+  "manufacturer": "eero",
+  "priority": 60,
+  "version": "1.0",
+  "maintainer": "eero-support",
+  "date": "2026-03-20",
+  "patterns": [
+    "eero"
+  ],
+  "examples": [
+    "eero Max 7 WiFi Router",
+    "eero Pro 6E"
+  ]
+}
