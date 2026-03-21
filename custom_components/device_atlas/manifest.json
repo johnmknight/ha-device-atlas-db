@@ -7,6 +7,7 @@
   "codeowners": ["@johnmknight"],
   "requirements": [],
   "dependencies": [],
+  "config_flow": true,
   "iot_class": "calculated",
   "frontend": {
     "url": "/local/device_atlas/device-atlas-panel.js",
