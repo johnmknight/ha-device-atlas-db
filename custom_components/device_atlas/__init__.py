@@ -6,12 +6,20 @@ import json
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
+from homeassistant.components import frontend
 
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS = ["sensor"]
+
+
+async def async_setup(hass: HomeAssistant, config: dict) -> bool:
+    """Set up Device Atlas component."""
+    # Register frontend panel and resources
+    await _register_panel(hass)
+    return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -48,6 +56,36 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return unload_ok
 
 
+async def _register_panel(hass: HomeAssistant) -> None:
+    """Register Device Atlas frontend panel."""
+    # Register the frontend module
+    frontend_dir = Path(__file__).parent / "frontend"
+    hass.http.register_static_path(
+        "/local/device_atlas",
+        str(frontend_dir),
+        cache_headers=False
+    )
+    
+    # Register the panel
+    await frontend.async_register_built_in_panel(
+        hass,
+        component_name="custom",
+        sidebar_title="Device Atlas",
+        sidebar_icon="mdi:clipboard-list",
+        frontend_url_path="device-atlas",
+        config={
+            "_panel_custom": {
+                "name": "device-atlas-panel",
+                "embed_iframe": True,
+                "trust_external": False,
+                "js_url": "/local/device_atlas/device-atlas-panel.js"
+            }
+        },
+        require_admin=False
+    )
+    _LOGGER.info("Device Atlas panel registered")
+
+
 def _load_patterns() -> dict:
     """Load public pattern files from data directory."""
     patterns = {
@@ -59,35 +97,46 @@ def _load_patterns() -> dict:
     integration_dir = Path(__file__).parent
     data_dir = integration_dir / "data"
     
+    if not data_dir.exists():
+        _LOGGER.warning(f"Data directory not found: {data_dir}")
+        return patterns
+    
     # Load filter patterns
     filters_dir = data_dir / "filters"
     if filters_dir.exists():
         for filter_file in filters_dir.glob("*.json"):
-            with open(filter_file) as f:
-                filter_name = filter_file.stem
-                patterns["filters"][filter_name] = json.load(f)
-                _LOGGER.debug(f"Loaded filter: {filter_name}")
+            try:
+                with open(filter_file, 'r') as f:
+                    filter_data = json.load(f)
+                    patterns["filters"][filter_file.stem] = filter_data.get("patterns", [])
+            except Exception as e:
+                _LOGGER.error(f"Error loading filter {filter_file}: {e}")
     
     # Load category patterns
     categories_dir = data_dir / "categories"
     if categories_dir.exists():
+        # Load per-manufacturer files under each category
         for category_dir in categories_dir.iterdir():
             if category_dir.is_dir():
                 category_name = category_dir.name
-                patterns["categories"][category_name] = {}
+                patterns["categories"][category_name] = []
                 
-                for manufacturer_file in category_dir.glob("*.json"):
-                    with open(manufacturer_file) as f:
-                        manufacturer = manufacturer_file.stem
-                        pattern_data = json.load(f)
-                        patterns["categories"][category_name][manufacturer] = pattern_data["patterns"]
-                        _LOGGER.debug(f"Loaded {category_name}/{manufacturer}")
+                for pattern_file in category_dir.glob("*.json"):
+                    try:
+                        with open(pattern_file, 'r') as f:
+                            pattern_data = json.load(f)
+                            patterns["categories"][category_name].extend(
+                                pattern_data.get("patterns", [])
+                            )
+                    except Exception as e:
+                        _LOGGER.error(f"Error loading pattern {pattern_file}: {e}")
     
     return patterns
 
 
 async def _load_private_patterns(hass: HomeAssistant) -> list:
-    """Load private user patterns from storage."""
-    # TODO: Load from .storage/device_atlas.patterns
+    """Load private patterns from Home Assistant storage."""
+    # TODO: Implement private pattern storage
     # For now, return empty list
+    # Will store in .storage/device_atlas.patterns
     return []
