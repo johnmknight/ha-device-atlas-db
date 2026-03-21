@@ -1,264 +1,220 @@
-# Contributing to HA Device Atlas
+# Contributing to Device Atlas
 
-Thank you for helping improve device categorization for the Home Assistant community!
+Thank you for helping make Device Atlas better! This guide explains how to contribute device patterns to the community database.
 
-## Quick Start
+---
 
-The Device Atlas uses **external JSON files** for all patterns. This means:
-- ✅ **Zero merge conflicts** - each manufacturer owns their own file
-- ✅ **No code changes needed** - just edit JSON
-- ✅ **Fast reviews** - changes are isolated and easy to verify
+## 🎯 Two Ways to Contribute
 
-## What You Can Contribute
+### Option 1: Copy/Paste from HA UI (Easiest!)
 
-### 1. Add New Patterns to Existing Files
-**Who:** Anyone who notices a device isn't being categorized correctly
+1. **Add pattern locally** in Home Assistant
+2. **Test** that it works for your device
+3. **Click "Share to Community"** in the Device Atlas panel
+4. **Copy the JSON**
+5. **Create a GitHub issue** and paste the JSON
+6. **We'll review and merge!**
 
-**Example:** You have an HP OfficeJet that isn't being detected as a printer.
+**No git, no pull requests, no technical knowledge required!**
 
-**Steps:**
-1. Find the file: `config/categories/printer/hp.json`
-2. Add your pattern to the `patterns` array:
-```json
-{
-  "category": "printer",
-  "manufacturer": "HP",
-  "priority": 50,
-  "version": "1.1",
-  "maintainer": "hp-support",
-  "patterns": ["laserjet", "officejet", "deskjet", "envy"],
-  "examples": ["HP LaserJet M14-M17", "HP OfficeJet Pro 9015", "HP ENVY 6055e"]
-}
+### Option 2: Direct PR (For Developers)
+
+If you're comfortable with git and pull requests, you can contribute directly:
+
+1. Fork the repository
+2. Add your pattern to the appropriate category file
+3. Test locally using the CLI tool
+4. Submit a pull request
+5. We'll review and merge!
+
+---
+
+## 📁 Pattern File Structure
+
+Patterns are organized by category and manufacturer:
+
 ```
-3. Bump the `version` number (1.0 → 1.1)
-4. Add an example to `examples` array (optional but helpful)
-5. Test locally (see Testing section below)
-6. Submit a pull request with 1 file changed
-
-**That's it!** No merge conflicts with other contributors.
-
-### 2. Create a New Manufacturer File
-**Who:** First person adding a device from a new manufacturer
-
-**Example:** You're the first person adding a Canon printer.
-
-**Steps:**
-1. Copy an existing file as a template:
-```bash
-cp config/categories/printer/hp.json config/categories/printer/canon.json
-```
-
-2. Edit `config/categories/printer/canon.json`:
-```json
-{
-  "category": "printer",
-  "manufacturer": "Canon",
-  "priority": 50,
-  "version": "1.0",
-  "maintainer": "your-github-username",
-  "patterns": ["pixma", "maxify", "imageclass"],
-  "examples": ["Canon PIXMA TR8620", "Canon MAXIFY GX7021"]
-}
+config/
+├── filters/           # Software/virtual device filters
+│   ├── home-assistant.json
+│   ├── software.json
+│   └── ...
+└── categories/        # Physical device patterns
+    ├── display/
+    │   ├── google.json
+    │   ├── samsung.json
+│   │   └── ...
+    ├── printer/
+    │   ├── hp.json
+    │   ├── epson.json
+    │   └── ...
+    ├── lighting/
+    └── ...
 ```
 
-3. Test locally (see Testing section)
-4. Submit PR with 1 new file
+**One file per manufacturer** - This prevents merge conflicts!
 
-**Zero conflict guarantee:** HP and Canon contributors can work simultaneously!
+---
 
-### 3. Add Filter Patterns (Non-Device Detection)
-**Who:** Anyone who finds system components being categorized as devices
+## 📝 Pattern Format
 
-**Example:** A new HA integration is showing up as a "device"
+Each manufacturer file contains a simple JSON structure:
 
-**Steps:**
-1. Find the appropriate filter file in `config/filters/`:
-   - `home-assistant.json` - HA core components
-   - `software.json` - Apps, plugins, add-ons
-   - `services.json` - Servers, brokers, services
-   - `virtual-entities.json` - Abstract entities (sun, weather)
-   - `network-adapters.json` - Bluetooth/WiFi adapters
-
-2. Add your pattern:
 ```json
 {
-  "name": "software",
-  "version": "1.1",
-  "description": "Apps, plugins, add-ons, and software components",
-  "maintainer": "jknight",
-  "date": "2026-03-20",
   "patterns": [
-    "official apps",
-    "home assistant app",
-    "hacs",
-    "bubble card",
-    "your-new-pattern-here"
+    "chromecast",
+    "nest hub",
+    "google tv"
   ]
 }
 ```
 
-3. Bump version, submit PR
+**Pattern matching rules:**
+- Lowercase only
+- Partial matches (e.g., "chromecast" matches "Chromecast Ultra")
+- Checked against device name, model, and manufacturer
+- First match wins (order doesn't matter within a file)
 
-## Testing Your Changes
+---
 
-**Local testing is required before submitting a PR.**
+## ✅ Pattern Best Practices
 
-### Prerequisites
-- Python 3.8+
-- PyYAML, requests libraries
+### DO:
+✅ Use specific model identifiers: `"s20"`, `"w3131100"`
+✅ Use common product names: `"chromecast"`, `"nest hub"`
+✅ Use generic terms when appropriate: `"printer"`, `"hub"`
+✅ Test locally before submitting
 
-### Test Against Your HA Instance
+### DON'T:
+❌ Use overly generic patterns: `"smart"`, `"device"`
+❌ Include uppercase letters
+❌ Include special characters (except hyphens)
+❌ Duplicate patterns across files
+
+---
+
+## 🧪 Testing Patterns (For Developers)
+
+If you're contributing via PR, test your patterns locally first:
 
 ```bash
-# Install dependencies
-pip install pyyaml requests
+# Clone the repository
+git clone https://github.com/johnmknight/ha-device-atlas.git
+cd ha-device-atlas
 
-# Run matcher against your Home Assistant
-python scripts/matcher.py \
-  --ha-url http://YOUR_HA_IP:8123 \
-  --token YOUR_LONG_LIVED_ACCESS_TOKEN \
-  --output matches.json
+# Test a specific pattern file
+python scripts/matcher.py --test-pattern config/categories/printer/hp.json
 
-# Check the output
-cat matches.json
+# Validate all patterns
+python scripts/matcher.py --validate-all
 ```
 
-**What to look for:**
-- Did your new pattern match the device?
-- Did it assign the correct category?
-- Did it NOT match unintended devices?
+---
 
-### Test Without HA Instance
+## 📤 Submission Examples
 
-If you don't have HA running, create a test device file:
+### Example 1: Single Device
 
-```json
-[
-  {
-    "name": "HP OfficeJet Pro 9015",
-    "manufacturer": "HP",
-    "model": "OfficeJet Pro 9015"
-  }
-]
-```
+**GitHub issue title:** "Add pattern: SwitchBot S20 Vacuum"
 
-## JSON File Format Reference
-
-### Category File Format
-
-**Location:** `config/categories/{category}/{manufacturer}.json`
-
+**Issue body:**
 ```json
 {
-  "category": "printer",           // Required: Category name
-  "manufacturer": "HP",             // Required: Manufacturer name
-  "priority": 50,                   // Required: Pattern priority (see below)
-  "version": "1.0",                 // Required: File version (bump on changes)
-  "maintainer": "github-username",  // Required: Who maintains this file
-  "patterns": [                     // Required: Lowercase search patterns
-    "laserjet",
-    "officejet"
-  ],
-  "examples": [                     // Optional: Example device names
-    "HP LaserJet M14-M17"
+  "category": "vacuum",
+  "manufacturer": "switchbot",
+  "patterns": [
+    "s20",
+    "vacuum",
+    "w3131100"
   ]
 }
 ```
 
-**Priority Levels:**
-- `110` - Highly specific patterns (exact model numbers)
-- `100` - Category-specific patterns (product lines)
-- `50` - Standard patterns (general keywords) ← **Use this for most files**
-- `40` - Generic fallbacks (manufacturer-only matches)
+### Example 2: Multiple Devices (Same Manufacturer)
 
-### Filter File Format
+**GitHub issue title:** "Add patterns: Aqara devices"
 
-**Location:** `config/filters/{filter-name}.json`
-
+**Issue body:**
 ```json
 {
-  "name": "home-assistant",         // Required: Filter name
-  "version": "1.0",                 // Required: File version
-  "description": "HA components",   // Required: What this filters
-  "maintainer": "github-username",  // Required: Maintainer
-  "date": "2026-03-20",            // Required: Last update
-  "patterns": [                     // Required: Lowercase patterns
-    "home assistant core",
-    "home assistant supervisor"
+  "category": "hub",
+  "manufacturer": "aqara",
+  "patterns": [
+    "ch-c11e",
+    "repeater",
+    "zhwg12lm"
   ]
 }
 ```
 
-## Best Practices
-
-### Pattern Writing Tips
-
-**✅ DO:**
-- Use lowercase patterns only
-- Use partial strings that are unique to the device
-- Include common abbreviations and variations
-- Test against real device names from HA
-
-**❌ DON'T:**
-- Use overly generic patterns ("smart", "pro", "lite")
-- Include uppercase letters (matching is case-insensitive)
-- Add punctuation unless necessary
-- Create patterns that match multiple device types
-
-**Examples:**
-
-Good patterns:
 ```json
-"patterns": ["laserjet", "officejet", "deskjet"]  // Specific to HP printers
+{
+  "category": "doorbell",
+  "manufacturer": "aqara",
+  "patterns": [
+    "g410",
+    "doorbell"
+  ]
+}
 ```
 
-Bad patterns:
-```json
-"patterns": ["hp", "printer"]  // Too generic, could match anything HP
-```
+---
 
-### File Organization
+## 🔍 Review Process
 
-- **One manufacturer per file** - `hp.json`, `canon.json`, `brother.json`
-- **Generic patterns in generic.json** - Fallback patterns that work for any manufacturer
-- **Keep files small** - Split large manufacturers by product line if needed
+1. **Submission** - You create GitHub issue with pattern JSON
+2. **Community review** - Maintainers and community check patterns
+3. **Testing** - Pattern tested against real devices
+4. **Merge** - Pattern added to appropriate manufacturer file
+5. **Release** - Included in next integration update
 
-### Commit Messages
+**Typical turnaround:** 1-3 days for simple patterns
 
-Use clear, descriptive commit messages:
-- ✅ "Add Canon PIXMA patterns to printer category"
-- ✅ "Fix HP LaserJet detection in printer/hp.json"
-- ❌ "Update file"
-- ❌ "Changes"
+---
 
-## Pull Request Checklist
+## 📚 Category Guidelines
 
-Before submitting your PR, verify:
+Not sure which category to use? Here are the guidelines:
 
-- [ ] Pattern is lowercase
-- [ ] File version number bumped
-- [ ] Tested locally with matcher.py
-- [ ] Pattern matches intended devices only
-- [ ] Examples array includes real device names (optional but helpful)
-- [ ] No merge conflicts (should be impossible with per-manufacturer files!)
-- [ ] Commit message is descriptive
+- **Display** - Anything with a screen (TVs, monitors, tablets being used as displays)
+- **Printer** - Printers, scanners, MFDs
+- **Lighting** - Lights, dimmers, switches that control lights
+- **Hub** - Bridges, gateways, coordinators (Zigbee, Z-Wave, etc.)
+- **Switch** - Smart plugs, power strips (not controlling lights)
+- **Sensor** - Environmental sensors, motion detectors
+- **Camera** - Security cameras, webcams
+- **Vacuum** - Robot vacuums, automated cleaners
+- **Doorbell** - Video doorbells, smart doorbells
+- **Lock** - Smart locks, electronic locks
+- **Audio** - Speakers, soundbars, receivers
+- **Network** - Routers, access points, switches
+- **Weather** - Weather stations, outdoor sensors
+- **Gaming** - Game consoles, controllers
+- **Computer** - PCs, laptops, servers (physical machines)
+- **Mobile** - Phones, tablets used as mobile devices
+- **Appliance** - Smart appliances (fridges, washers, etc.)
+- **Power** - UPS, power monitors, energy meters
 
-## Need Help?
+**Still not sure?** Ask in the GitHub issue and we'll help!
 
-- **Questions?** Open a GitHub issue with the `question` label
-- **Found a bug?** Open an issue with the `bug` label
-- **Feature idea?** Open an issue with the `enhancement` label
+---
 
-## Future: HA Device Database Integration
+## ❓ Questions?
 
-The Home Assistant team is building an official device database (launching Q2 2026).
-When their API becomes available, we'll use it to:
-- Seed category files with exhaustive device lists
-- Validate our patterns against real-world data
-- Bootstrap new manufacturer files automatically
+- **Pattern not matching?** Check device name/model/manufacturer in HA
+- **Which category?** Ask in a GitHub issue
+- **Duplicate patterns?** We'll handle deduplication during review
+- **Want to help review?** Join our community!
 
-Your contributions today build the foundation for that integration!
+---
 
-## Thank You! 🎉
+## 🙏 Thank You!
 
-Every pattern you add helps the entire Home Assistant community categorize their devices better.
+Every pattern contribution makes Device Atlas better for the entire Home Assistant community. Your help is appreciated!
+
+---
+
+## 📄 License
+
+By contributing, you agree that your contributions will be licensed under the MIT License.
