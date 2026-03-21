@@ -1,0 +1,18 @@
+{
+  "category": "hub",
+  "manufacturer": "SwitchBot",
+  "priority": 100,
+  "version": "1.0",
+  "maintainer": "switchbot-support",
+  "date": "2026-03-20",
+  "patterns": [
+    "switchbot hub",
+    "hub3",
+    "hub 3"
+  ],
+  "examples": [
+    "SwitchBot Hub 2",
+    "SwitchBot Hub 3",
+    "SwitchBot Hub Mini"
+  ]
+}

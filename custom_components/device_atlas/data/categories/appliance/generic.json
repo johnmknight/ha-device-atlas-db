@@ -1,0 +1,21 @@
+{
+  "category": "appliance",
+  "manufacturer": "generic",
+  "priority": 50,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-03-20",
+  "patterns": [
+    "washer",
+    "dryer",
+    "dishwasher",
+    "refrigerator",
+    "oven",
+    "microwave",
+    "coffee maker"
+  ],
+  "examples": [
+    "Samsung Smart Washer",
+    "LG Smart Refrigerator"
+  ]
+}

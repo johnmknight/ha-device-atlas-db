@@ -1,0 +1,18 @@
+{
+  "category": "printer",
+  "manufacturer": "generic",
+  "priority": 40,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-03-20",
+  "patterns": [
+    "printer",
+    "inkjet",
+    "laser printer",
+    "all-in-one"
+  ],
+  "examples": [
+    "Canon PIXMA",
+    "Epson EcoTank"
+  ]
+}

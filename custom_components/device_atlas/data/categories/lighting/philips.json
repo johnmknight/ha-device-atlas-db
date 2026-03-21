@@ -1,0 +1,18 @@
+{
+  "category": "lighting",
+  "manufacturer": "Philips",
+  "priority": 60,
+  "version": "1.0",
+  "maintainer": "philips-hue",
+  "date": "2026-03-20",
+  "patterns": [
+    "hue white",
+    "hue color",
+    "philips hue"
+  ],
+  "examples": [
+    "Philips Hue White Bulb",
+    "Philips Hue Color Bulb",
+    "Philips Hue Lightstrip"
+  ]
+}

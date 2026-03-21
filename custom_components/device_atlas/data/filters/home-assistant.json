@@ -1,0 +1,15 @@
+{
+  "name": "home-assistant",
+  "version": "1.0",
+  "description": "Home Assistant system components and internal services",
+  "maintainer": "jknight",
+  "date": "2026-03-20",
+  "patterns": [
+    "home assistant core",
+    "home assistant supervisor",
+    "home assistant host",
+    "home assistant operating system",
+    "home assistant backup",
+    "homebridge"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "category": "camera",
+  "manufacturer": "generic",
+  "priority": 50,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-03-20",
+  "patterns": [
+    "camera",
+    "webcam",
+    "security camera",
+    "surveillance"
+  ],
+  "examples": [
+    "Wyze Cam",
+    "Arlo Pro"
+  ]
+}

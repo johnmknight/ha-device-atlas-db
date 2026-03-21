@@ -1,0 +1,17 @@
+{
+  "category": "doorbell",
+  "manufacturer": "Aqara",
+  "priority": 60,
+  "version": "1.0",
+  "maintainer": "aqara-support",
+  "date": "2026-03-20",
+  "patterns": [
+    "g410",
+    "doorbell",
+    "ch-c11e",
+    "repeater"
+  ],
+  "examples": [
+    "Aqara Smart Video Doorbell G410"
+  ]
+}

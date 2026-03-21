@@ -1,0 +1,18 @@
+{
+  "category": "valve",
+  "manufacturer": "generic",
+  "priority": 50,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-03-20",
+  "patterns": [
+    "valve",
+    "water valve",
+    "gas valve",
+    "shutoff"
+  ],
+  "examples": [
+    "Moen Flo Smart Water Shutoff",
+    "YoLink Water Valve Controller"
+  ]
+}
