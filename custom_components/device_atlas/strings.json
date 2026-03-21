@@ -1,0 +1,11 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Device Atlas",
+        "description": "Set up Device Atlas to categorize your Home Assistant devices."
+      }
+    }
+  },
+  "title": "Device Atlas"
+}

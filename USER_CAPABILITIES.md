@@ -148,3 +148,35 @@ Category-based problem solving:
 - Dashboards organized by what devices DO
 
 **Bottom Line**: Work with your smart home by INTENT (device purpose) instead of by IDENTITY (specific device names).
+
+---
+
+## 🚀 CATEGORY × ROOM = POWER MULTIPLIER
+
+Device Atlas categories work ALONGSIDE Home Assistant's existing area/room system, giving you TWO dimensions:
+
+**Category (WHAT it is)** × **Area/Room (WHERE it is)** = **Precision Control**
+
+### Combined Examples:
+
+**Automations:**
+- "Turn off all displays in the bedroom when I sleep"
+- "Enable all security devices in the garage when I leave"
+- "Turn on all lighting in kitchen when motion detected"
+
+**Inventory:**
+- "How many displays per room?"
+- "What hubs are in the network closet?"
+- "List all sensors in the garage"
+
+**Bulk Operations:**
+- "Restart all hubs in the basement"
+- "Check battery levels for all sensors in garage"
+- "Update all displays in public spaces"
+
+**Dashboards:**
+- Show lighting devices grouped by room
+- Network infrastructure by location
+- Security devices per area
+
+Every capability gets multiplied by the spatial dimension - you can slice your smart home by function AND location simultaneously.

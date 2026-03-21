@@ -1,0 +1,11 @@
+{
+  "domain": "device_atlas",
+  "name": "Device Atlas",
+  "version": "0.1.0",
+  "documentation": "https://github.com/johnmknight/ha-device-atlas-db",
+  "issue_tracker": "https://github.com/johnmknight/ha-device-atlas-db/issues",
+  "codeowners": ["@johnmknight"],
+  "requirements": [],
+  "dependencies": [],
+  "iot_class": "calculated"
+}
