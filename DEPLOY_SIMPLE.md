@@ -15,7 +15,7 @@
 ### Method: Using Studio Code Server Web Interface
 
 **1. Open Home Assistant in Browser**
-- Go to: `http://192.168.4.51:8123`
+- Go to: `http://YOUR_HA_IP:8123`
 - Log in
 
 **2. Install Studio Code Server (if not installed)**

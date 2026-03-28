@@ -58,7 +58,7 @@
   - Displays loaded pattern count
 
 ### Phase 3: Testing & Validation (DONE)
-- [x] Tested against live HA instance (192.168.4.51:8123)
+- [x] Tested against live HA instance (YOUR_HA_IP:8123)
   - 67 total devices detected
   - 37 filtered as non-physical (apps, integrations)
   - 30 physical devices identified

@@ -1,6 +1,6 @@
 # Device Atlas - Deployment & Demo Instructions (Updated 2025)
 
-## Quick Deploy to Home Assistant (192.168.4.51)
+## Quick Deploy to Home Assistant (YOUR_HA_IP)
 
 ### Method 1: Via Studio Code Server App (Recommended - 2026)
 
@@ -59,4 +59,4 @@
 If you have Samba Share app installed:
 
 1. **Map Network Drive** on Windows:
-   - `\\192.168.4.51\config` (or `\\homeassistant.local\config`)
+   - `\\YOUR_HA_IP\config` (or `\\homeassistant.local\config`)
