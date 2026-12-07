@@ -7,6 +7,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.components import frontend
+from homeassistant.components.http import StaticPathConfig
 
 from .const import DOMAIN
 
@@ -60,14 +61,18 @@ async def _register_panel(hass: HomeAssistant) -> None:
     """Register Device Atlas frontend panel."""
     # Register the frontend module
     frontend_dir = Path(__file__).parent / "frontend"
-    hass.http.register_static_path(
-        "/local/device_atlas",
-        str(frontend_dir),
-        cache_headers=False
+    await hass.http.async_register_static_paths(
+        [
+            StaticPathConfig(
+                "/local/device_atlas",
+                str(frontend_dir),
+                False,
+            )
+        ]
     )
     
     # Register the panel
-    await frontend.async_register_built_in_panel(
+    frontend.async_register_built_in_panel(
         hass,
         component_name="custom",
         sidebar_title="Device Atlas",

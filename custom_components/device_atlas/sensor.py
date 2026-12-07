@@ -63,8 +63,9 @@ def _categorize_devices(device_reg, patterns, private_patterns):
         
         # Check filters first (software/virtual devices)
         filtered = False
-        for filter_name, filter_data in filters.items():
-            for pattern in filter_data.get("patterns", []):
+        # _load_patterns() stores each filter as a plain list of patterns.
+        for filter_name, filter_patterns in filters.items():
+            for pattern in filter_patterns:
                 if pattern.lower() in search_text:
                     filtered = True
                     break
@@ -86,13 +87,12 @@ def _categorize_devices(device_reg, patterns, private_patterns):
         
         # Check public patterns if no private match
         if not matched_category:
-            for category_name, manufacturers in categories.items():
-                for manufacturer, pattern_list in manufacturers.items():
-                    for pattern in pattern_list:
-                        if pattern.lower() in search_text:
-                            matched_category = category_name
-                            break
-                    if matched_category:
+            # _load_patterns() stores each category as one flat list of
+            # patterns, merged from all of its manufacturer files.
+            for category_name, pattern_list in categories.items():
+                for pattern in pattern_list:
+                    if pattern.lower() in search_text:
+                        matched_category = category_name
                         break
                 if matched_category:
                     break
