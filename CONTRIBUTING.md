@@ -34,7 +34,7 @@ If you're comfortable with git and pull requests, you can contribute directly:
 Patterns are organized by category and manufacturer:
 
 ```
-config/
+custom_components/device_atlas/data/
 ├── filters/           # Software/virtual device filters
 │   ├── home-assistant.json
 │   ├── software.json
@@ -104,7 +104,7 @@ git clone https://github.com/johnmknight/ha-device-atlas.git
 cd ha-device-atlas
 
 # Test a specific pattern file
-python scripts/matcher.py --test-pattern config/categories/printer/hp.json
+python scripts/matcher.py --test-pattern custom_components/device_atlas/data/categories/printer/hp.json
 
 # Validate all patterns
 python scripts/matcher.py --validate-all

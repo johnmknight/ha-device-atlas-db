@@ -1,0 +1,17 @@
+{
+  "category": "hub",
+  "manufacturer": "SONOFF",
+  "priority": 100,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-12-11",
+  "patterns": [
+    "dongle-",
+    "zbdongle",
+    "zigbee 3.0 usb dongle"
+  ],
+  "examples": [
+    "SONOFF Dongle-LMG21",
+    "SONOFF ZBDongle-E"
+  ]
+}

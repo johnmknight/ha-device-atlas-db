@@ -1,0 +1,24 @@
+{
+  "description": "What a device does, read from its entities. Rules are tried in order and the first that fits wins. Only entities that are enabled and not marked diagnostic or config count. 'any' fits when the device has such an entity; 'only' fits when every telling entity is in the list.",
+  "version": "1.0",
+  "strong": [
+    {"category": "doorbell", "any": [{"domain": "event", "device_class": "doorbell"}]},
+    {"category": "garage",   "any": [{"domain": "cover", "device_class": "garage"}]},
+    {"category": "camera",   "any": [{"domain": "camera"}]},
+    {"category": "vacuum",   "any": [{"domain": "vacuum"}]},
+    {"category": "lock",     "any": [{"domain": "lock"}]},
+    {"category": "climate",  "any": [{"domain": "climate"}, {"domain": "water_heater"}]},
+    {"category": "valve",    "any": [{"domain": "valve"}]},
+    {"category": "display",  "any": [{"domain": "media_player", "device_class": "tv"}]},
+    {"category": "speaker",  "any": [{"domain": "assist_satellite"}, {"domain": "media_player", "device_class": "speaker"}]},
+    {"category": "remote",   "any": [{"domain": "event", "device_class": "button"}, {"domain": "remote"}]}
+  ],
+  "weak": [
+    {"category": "lighting", "any": [{"domain": "light"}]},
+    {"category": "outlet",   "any": [{"domain": "switch", "device_class": "outlet"}]},
+    {"category": "remote",   "any": [{"domain": "event"}]},
+    {"category": "switch",   "only": ["switch"]},
+    {"category": "tracker",  "only": ["device_tracker"]},
+    {"category": "sensor",   "only": ["sensor", "binary_sensor"]}
+  ]
+}

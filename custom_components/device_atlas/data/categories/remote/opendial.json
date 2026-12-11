@@ -1,0 +1,15 @@
+{
+  "category": "remote",
+  "manufacturer": "OPENDial",
+  "priority": 60,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-12-11",
+  "patterns": [
+    "opendial",
+    "m5stack dial"
+  ],
+  "examples": [
+    "OPENDial M5Stack Dial"
+  ]
+}

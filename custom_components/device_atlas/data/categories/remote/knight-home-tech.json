@@ -1,0 +1,14 @@
+{
+  "category": "remote",
+  "manufacturer": "Knight Home Tech",
+  "priority": 60,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-12-11",
+  "patterns": [
+    "mechanical mqtt fader"
+  ],
+  "examples": [
+    "Knight Home Tech Fader"
+  ]
+}

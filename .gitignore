@@ -47,12 +47,18 @@ htmlcov/
 # Personal
 matches.json
 output.txt
-test_*.py
-verify_*.py
-inspect_*.py
-extract_*.py
+/test_*.py
+/verify_*.py
+/inspect_*.py
+/extract_*.py
 BUILD_SUMMARY.md
 SESSION_SUMMARY.md
 
 # Logs
 *.log
+
+# A real home: built locally, never published
+tests/fixtures/
+tests/test_home_snapshot.py
+tests/panel/demo.json
+docs/DEVICE_INVENTORY_PARITY_PLAN.md

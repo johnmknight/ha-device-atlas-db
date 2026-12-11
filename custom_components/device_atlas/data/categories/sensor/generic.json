@@ -12,7 +12,8 @@
     "window sensor",
     "temperature sensor",
     "humidity sensor",
-    "leak detector"
+    "leak detector",
+    "telemetry"
   ],
   "examples": [
     "Aqara Motion Sensor",

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device Atlas panel test page</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body.dark { --primary-text-color: #e1e1e1; --secondary-text-color: #9b9b9b; --primary-background-color: #111; --card-background-color: #1c1c1c;
+              --divider-color: #333; --primary-color: #00d2ff; --error-color: #ff5252; --warning-color: #e8821e; --success-color: #4caf50; background: #111; }
+</style>
+</head>
+<body>
+<!--
+  Runs the real panel file against demo data, with no Home Assistant.
+  First run: python scripts/build_panel_demo.py   (writes tests/panel/demo.json)
+  Serve the repository root and open /tests/panel/ . Query options:
+    ?dark=1    dark theme variables
+    ?admin=0   a user who is not an administrator
+  The stand-in hass object keeps overrides and patterns in memory only. It does
+  not reclassify like the server does: set_category changes that one device,
+  add_pattern is recorded under "My rules". Notes and uploaded files are kept
+  in memory too, and none of the server's upload checks are applied.
+-->
+<script type="module">
+  import "../../custom_components/device_atlas/frontend/device-atlas-panel.js";
+  import { createHass } from "./mock-hass.js";
+  const params = new URLSearchParams(location.search);
+  if (params.get("dark") === "1") document.body.classList.add("dark");
+  const hass = await createHass(params);
+  const panel = document.createElement("device-atlas-panel");
+  document.body.appendChild(panel);
+  panel.hass = hass;
+  window.atlasPanel = panel;
+</script>
+</body>
+</html>

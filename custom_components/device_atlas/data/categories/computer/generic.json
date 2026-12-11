@@ -1,0 +1,21 @@
+{
+  "category": "computer",
+  "manufacturer": "generic",
+  "priority": 50,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-12-11",
+  "patterns": [
+    "computer",
+    "desktop",
+    "laptop",
+    "server",
+    "nas",
+    "raspberry pi",
+    "mini pc"
+  ],
+  "examples": [
+    "Raspberry Pi 5",
+    "Synology NAS"
+  ]
+}

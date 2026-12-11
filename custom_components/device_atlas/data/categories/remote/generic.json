@@ -1,0 +1,21 @@
+{
+  "category": "remote",
+  "manufacturer": "generic",
+  "priority": 50,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-12-11",
+  "patterns": [
+    "remote",
+    "button",
+    "dial",
+    "fader",
+    "keypad",
+    "scene controller",
+    "macropad"
+  ],
+  "examples": [
+    "Hue Dimmer Remote",
+    "Wireless Button"
+  ]
+}

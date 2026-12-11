@@ -1,0 +1,19 @@
+{
+  "category": "hub",
+  "manufacturer": "Nabu Casa",
+  "priority": 100,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-12-11",
+  "patterns": [
+    "nc-zwa",
+    "connect zwa",
+    "connect zbt",
+    "skyconnect",
+    "nc-zbt"
+  ],
+  "examples": [
+    "Home Assistant Connect ZWA-2",
+    "Home Assistant Connect ZBT-1"
+  ]
+}

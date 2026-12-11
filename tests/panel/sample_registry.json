@@ -1,0 +1,543 @@
+{
+ "note": "Made-up devices for the panel test page. Not a real installation.",
+ "devices": [
+  {
+   "id": "s01",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "brother",
+   "integrations": [
+    "brother"
+   ],
+   "connection_types": [
+    "mac"
+   ],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "sensor",
+     "device_class": null,
+     "entity_category": "diagnostic",
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Office Printer",
+   "manufacturer": "Brother",
+   "model": "HL-L2350DW",
+   "model_id": null,
+   "area": "Office"
+  },
+  {
+   "id": "s02",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "reolink",
+   "integrations": [
+    "reolink"
+   ],
+   "connection_types": [
+    "mac"
+   ],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "camera",
+     "device_class": null,
+     "entity_category": null,
+     "disabled": false
+    },
+    {
+     "domain": "binary_sensor",
+     "device_class": "motion",
+     "entity_category": null,
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Front Door Camera",
+   "manufacturer": "Reolink",
+   "model": "RLC-510A",
+   "model_id": null,
+   "area": "Porch"
+  },
+  {
+   "id": "s03",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "ecobee",
+   "integrations": [
+    "ecobee"
+   ],
+   "connection_types": [
+    "mac"
+   ],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "climate",
+     "device_class": null,
+     "entity_category": null,
+     "disabled": false
+    },
+    {
+     "domain": "sensor",
+     "device_class": "temperature",
+     "entity_category": null,
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Hallway Thermostat",
+   "manufacturer": "Ecobee",
+   "model": "EB-STATE6",
+   "model_id": null,
+   "area": "Hallway"
+  },
+  {
+   "id": "s04",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "zwave_js",
+   "integrations": [
+    "zwave_js"
+   ],
+   "connection_types": [],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "lock",
+     "device_class": null,
+     "entity_category": null,
+     "disabled": false
+    },
+    {
+     "domain": "sensor",
+     "device_class": "battery",
+     "entity_category": "diagnostic",
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Front Door Lock",
+   "manufacturer": "Yale",
+   "model": "YRD256",
+   "model_id": null,
+   "area": "Porch"
+  },
+  {
+   "id": "s05",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "zha",
+   "integrations": [
+    "zha"
+   ],
+   "connection_types": [
+    "zigbee"
+   ],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [],
+   "name_by_user": null,
+   "name": "Zigbee Coordinator",
+   "manufacturer": "SONOFF",
+   "model": "ZBDongle-E",
+   "model_id": null,
+   "area": "Office"
+  },
+  {
+   "id": "s06",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "zha",
+   "integrations": [
+    "zha"
+   ],
+   "connection_types": [
+    "zigbee"
+   ],
+   "via_device": "s05",
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "light",
+     "device_class": null,
+     "entity_category": null,
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Living Room Lamp",
+   "manufacturer": "IKEA",
+   "model": "TRADFRI bulb E27",
+   "model_id": null,
+   "area": "Living Room"
+  },
+  {
+   "id": "s07",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "zha",
+   "integrations": [
+    "zha"
+   ],
+   "connection_types": [
+    "zigbee"
+   ],
+   "via_device": "s05",
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "light",
+     "device_class": null,
+     "entity_category": null,
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Bedroom Lamp",
+   "manufacturer": "IKEA",
+   "model": "TRADFRI bulb E27",
+   "model_id": null,
+   "area": "Bedroom"
+  },
+  {
+   "id": "s08",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "zha",
+   "integrations": [
+    "zha"
+   ],
+   "connection_types": [
+    "zigbee"
+   ],
+   "via_device": "s05",
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "binary_sensor",
+     "device_class": "occupancy",
+     "entity_category": null,
+     "disabled": false
+    },
+    {
+     "domain": "sensor",
+     "device_class": "battery",
+     "entity_category": "diagnostic",
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Hall Motion",
+   "manufacturer": "Aqara",
+   "model": "RTCGQ11LM",
+   "model_id": null,
+   "area": "Hallway"
+  },
+  {
+   "id": "s09",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "zha",
+   "integrations": [
+    "zha"
+   ],
+   "connection_types": [
+    "zigbee"
+   ],
+   "via_device": "s05",
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "event",
+     "device_class": "button",
+     "entity_category": null,
+     "disabled": false
+    },
+    {
+     "domain": "sensor",
+     "device_class": "battery",
+     "entity_category": "diagnostic",
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Desk Button",
+   "manufacturer": "Aqara",
+   "model": "WXKG11LM",
+   "model_id": null,
+   "area": "Office"
+  },
+  {
+   "id": "s10",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "tplink",
+   "integrations": [
+    "tplink"
+   ],
+   "connection_types": [
+    "mac"
+   ],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "switch",
+     "device_class": "outlet",
+     "entity_category": null,
+     "disabled": false
+    },
+    {
+     "domain": "sensor",
+     "device_class": "power",
+     "entity_category": null,
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Coffee Plug",
+   "manufacturer": "TP-Link",
+   "model": "KP115",
+   "model_id": null,
+   "area": "Kitchen"
+  },
+  {
+   "id": "s11",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "webostv",
+   "integrations": [
+    "webostv"
+   ],
+   "connection_types": [
+    "mac"
+   ],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "media_player",
+     "device_class": "tv",
+     "entity_category": null,
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Living Room TV",
+   "manufacturer": "LG",
+   "model": "OLED55C3",
+   "model_id": null,
+   "area": "Living Room"
+  },
+  {
+   "id": "s12",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "roborock",
+   "integrations": [
+    "roborock"
+   ],
+   "connection_types": [
+    "mac"
+   ],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "vacuum",
+     "device_class": null,
+     "entity_category": null,
+     "disabled": false
+    },
+    {
+     "domain": "sensor",
+     "device_class": "battery",
+     "entity_category": "diagnostic",
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Robot Vacuum",
+   "manufacturer": "Roborock",
+   "model": "S7",
+   "model_id": null,
+   "area": "Living Room"
+  },
+  {
+   "id": "s13",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "esphome",
+   "integrations": [
+    "esphome"
+   ],
+   "connection_types": [
+    "mac"
+   ],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "cover",
+     "device_class": "garage",
+     "entity_category": null,
+     "disabled": false
+    },
+    {
+     "domain": "light",
+     "device_class": null,
+     "entity_category": null,
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Garage Door",
+   "manufacturer": "ratgdo",
+   "model": "v2.5",
+   "model_id": null,
+   "area": "Garage"
+  },
+  {
+   "id": "s14",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "mobile_app",
+   "integrations": [
+    "mobile_app"
+   ],
+   "connection_types": [],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "device_tracker",
+     "device_class": null,
+     "entity_category": "diagnostic",
+     "disabled": false
+    },
+    {
+     "domain": "sensor",
+     "device_class": "battery",
+     "entity_category": null,
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Phone",
+   "manufacturer": "Google",
+   "model": "Pixel 9",
+   "model_id": null,
+   "area": null
+  },
+  {
+   "id": "s15",
+   "has_identifiers": true,
+   "entry_type": null,
+   "disabled": false,
+   "integration": "esphome",
+   "integrations": [
+    "esphome"
+   ],
+   "connection_types": [
+    "mac"
+   ],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "number",
+     "device_class": null,
+     "entity_category": null,
+     "disabled": false
+    },
+    {
+     "domain": "select",
+     "device_class": null,
+     "entity_category": null,
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Workshop Controller",
+   "manufacturer": "Espressif",
+   "model": "esp32dev",
+   "model_id": null,
+   "area": "Garage"
+  },
+  {
+   "id": "s16",
+   "has_identifiers": true,
+   "entry_type": "service",
+   "disabled": false,
+   "integration": "hassio",
+   "integrations": [
+    "hassio"
+   ],
+   "connection_types": [],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "update",
+     "device_class": null,
+     "entity_category": "config",
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Mosquitto broker",
+   "manufacturer": "Official apps",
+   "model": "Home Assistant App",
+   "model_id": null,
+   "area": null
+  },
+  {
+   "id": "s17",
+   "has_identifiers": true,
+   "entry_type": "service",
+   "disabled": false,
+   "integration": "sun",
+   "integrations": [
+    "sun"
+   ],
+   "connection_types": [],
+   "via_device": null,
+   "has_configuration_url": false,
+   "entities": [
+    {
+     "domain": "sensor",
+     "device_class": "timestamp",
+     "entity_category": "diagnostic",
+     "disabled": false
+    }
+   ],
+   "name_by_user": null,
+   "name": "Sun",
+   "manufacturer": null,
+   "model": null,
+   "model_id": null,
+   "area": null
+  }
+ ]
+}

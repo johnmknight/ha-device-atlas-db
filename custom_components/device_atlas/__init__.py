@@ -1,19 +1,33 @@
 """Device Atlas Integration for Home Assistant."""
 import logging
 from pathlib import Path
-import json
 
+import voluptuous as vol
+
+from homeassistant.components import frontend, websocket_api
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr
-from homeassistant.components import frontend
-from homeassistant.components.http import StaticPathConfig
+from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
+from homeassistant.core import HomeAssistant, callback
+from datetime import timedelta
 
+from homeassistant.components.http import StaticPathConfig
+from homeassistant.components.http.auth import async_sign_path
+
+from .classifier import load_patterns
 from .const import DOMAIN
+from .manager import InventoryManager
+from .manual_search import ai_available, async_find_manual
+from .views import FileView, UploadView, file_path_for
+
+# How long a signed file address works. The panel asks again when it opens a device.
+FILE_URL_LIFETIME = timedelta(hours=1)
 
 _LOGGER = logging.getLogger(__name__)
 
 PLATFORMS = ["sensor"]
+
+# Changes with every panel release so browsers fetch the new file.
+PANEL_VERSION = "0.8.0"
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
@@ -26,35 +40,120 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Device Atlas from a config entry."""
     _LOGGER.info("Setting up Device Atlas integration")
-    
-    # Initialize integration data storage
+
     hass.data.setdefault(DOMAIN, {})
-    
-    # Load public pattern files from bundled data/
-    patterns = await hass.async_add_executor_job(_load_patterns)
+
+    # Public pattern files bundled in data/
+    patterns = await hass.async_add_executor_job(load_patterns)
     hass.data[DOMAIN]["patterns"] = patterns
-    _LOGGER.info(f"Loaded {len(patterns['categories'])} category patterns")
-    
-    # Load private patterns from storage
-    private_patterns = await _load_private_patterns(hass)
-    hass.data[DOMAIN]["private_patterns"] = private_patterns
-    _LOGGER.info(f"Loaded {len(private_patterns)} private patterns")
-    
-    # Set up sensor platform
+    _LOGGER.info("Loaded %d category patterns", len(patterns["categories"]))
+
+    manager = InventoryManager(hass, patterns)
+    await manager.async_load()
+    hass.data[DOMAIN]["manager"] = manager
+    manager.async_start()
+
+    # Entity states are not all there while Home Assistant is still starting,
+    # so online, battery and signal are rebuilt once it is up.
+    if not hass.is_running:
+        @callback
+        def _started(_event) -> None:
+            manager.async_refresh()
+
+        entry.async_on_unload(hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STARTED, _started))
+
+    if not hass.data[DOMAIN].get("websocket_registered"):
+        for command in (ws_list, ws_set_category, ws_add_pattern, ws_remove_pattern, ws_set_note, ws_files, ws_delete_file,
+                        ws_add_link, ws_delete_link, ws_find_manual):
+            websocket_api.async_register_command(hass, command)
+        hass.http.register_view(UploadView)
+        hass.http.register_view(FileView)
+        hass.data[DOMAIN]["websocket_registered"] = True
+
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    
+
     return True
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
-    
+
     if unload_ok:
+        manager = hass.data[DOMAIN].pop("manager", None)
+        if manager:
+            manager.async_stop()
         hass.data[DOMAIN].pop("patterns", None)
-        hass.data[DOMAIN].pop("private_patterns", None)
-    
+
     return unload_ok
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/list"})
+@callback
+def ws_list(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """Return the whole inventory to the panel."""
+    manager = hass.data.get(DOMAIN, {}).get("manager")
+    if manager is None:
+        connection.send_error(msg["id"], "not_loaded", "Device Atlas is not set up")
+        return
+    manager.async_refresh_if_old()
+    connection.send_result(msg["id"], manager.payload())
+
+
+def _change(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict, action) -> None:
+    """Run one change to the user's own data and answer with the new inventory."""
+    manager = hass.data.get(DOMAIN, {}).get("manager")
+    if manager is None:
+        connection.send_error(msg["id"], "not_loaded", "Device Atlas is not set up")
+        return
+    try:
+        action(manager)
+    except ValueError as err:
+        connection.send_error(msg["id"], "invalid_format", str(err))
+        return
+    connection.send_result(msg["id"], manager.payload())
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/set_category",
+        vol.Required("device_id"): str,
+        vol.Required("category"): vol.Any(str, None),
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_set_category(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """Pin one device to a category. A null category clears the pin."""
+    _change(hass, connection, msg, lambda m: m.async_set_category(msg["device_id"], msg["category"]))
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/add_pattern",
+        vol.Required("category"): str,
+        vol.Required("pattern"): str,
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_add_pattern(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """Add a local pattern for a category."""
+    _change(hass, connection, msg, lambda m: m.async_add_pattern(msg["category"], msg["pattern"]))
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/remove_pattern",
+        vol.Required("category"): str,
+        vol.Required("pattern"): str,
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_remove_pattern(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """Remove a local pattern."""
+    _change(hass, connection, msg, lambda m: m.async_remove_pattern(msg["category"], msg["pattern"]))
 
 
 async def _register_panel(hass: HomeAssistant) -> None:
@@ -72,6 +171,9 @@ async def _register_panel(hass: HomeAssistant) -> None:
     )
     
     # Register the panel
+    # The dashboard card has to be known on every page, not only in the panel.
+    frontend.add_extra_js_url(hass, f"/local/device_atlas/device-atlas-card.js?v={PANEL_VERSION}")
+
     frontend.async_register_built_in_panel(
         hass,
         component_name="custom",
@@ -81,67 +183,109 @@ async def _register_panel(hass: HomeAssistant) -> None:
         config={
             "_panel_custom": {
                 "name": "device-atlas-panel",
-                "embed_iframe": True,
+                "embed_iframe": False,
                 "trust_external": False,
-                "js_url": "/local/device_atlas/device-atlas-panel.js"
+                "js_url": f"/local/device_atlas/device-atlas-panel.js?v={PANEL_VERSION}"
             }
         },
         require_admin=False
     )
     _LOGGER.info("Device Atlas panel registered")
 
-
-def _load_patterns() -> dict:
-    """Load public pattern files from data directory."""
-    patterns = {
-        "filters": {},
-        "categories": {}
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/set_note",
+        vol.Required("device_id"): str,
+        vol.Required("note"): vol.Any(str, None),
     }
-    
-    # Get path to data directory (bundled with integration)
-    integration_dir = Path(__file__).parent
-    data_dir = integration_dir / "data"
-    
-    if not data_dir.exists():
-        _LOGGER.warning(f"Data directory not found: {data_dir}")
-        return patterns
-    
-    # Load filter patterns
-    filters_dir = data_dir / "filters"
-    if filters_dir.exists():
-        for filter_file in filters_dir.glob("*.json"):
-            try:
-                with open(filter_file, 'r') as f:
-                    filter_data = json.load(f)
-                    patterns["filters"][filter_file.stem] = filter_data.get("patterns", [])
-            except Exception as e:
-                _LOGGER.error(f"Error loading filter {filter_file}: {e}")
-    
-    # Load category patterns
-    categories_dir = data_dir / "categories"
-    if categories_dir.exists():
-        # Load per-manufacturer files under each category
-        for category_dir in categories_dir.iterdir():
-            if category_dir.is_dir():
-                category_name = category_dir.name
-                patterns["categories"][category_name] = []
-                
-                for pattern_file in category_dir.glob("*.json"):
-                    try:
-                        with open(pattern_file, 'r') as f:
-                            pattern_data = json.load(f)
-                            patterns["categories"][category_name].extend(
-                                pattern_data.get("patterns", [])
-                            )
-                    except Exception as e:
-                        _LOGGER.error(f"Error loading pattern {pattern_file}: {e}")
-    
-    return patterns
+)
+@websocket_api.require_admin
+@callback
+def ws_set_note(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """Set a device's note. An empty or null note removes it."""
+    _change(hass, connection, msg, lambda m: m.async_set_note(msg["device_id"], msg["note"]))
 
 
-async def _load_private_patterns(hass: HomeAssistant) -> list:
-    """Load private patterns from Home Assistant storage."""
-    # TODO: Implement private pattern storage
-    # For now, return empty list
-    # Will store in .storage/device_atlas.patterns
-    return []
+def _signed_files(hass: HomeAssistant, connection: websocket_api.ActiveConnection, manager: InventoryManager, device_id: str) -> list[dict]:
+    """A device's files, each with an address that works for an hour."""
+    return [
+        {
+            **record,
+            "url": async_sign_path(
+                hass, file_path_for(record["id"]), FILE_URL_LIFETIME, refresh_token_id=connection.refresh_token_id
+            ),
+        }
+        for record in manager.files_of(device_id)
+    ]
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/files", vol.Required("device_id"): str})
+@callback
+def ws_files(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """List one device's photos and documents."""
+    manager = hass.data.get(DOMAIN, {}).get("manager")
+    if manager is None:
+        connection.send_error(msg["id"], "not_loaded", "Device Atlas is not set up")
+        return
+    connection.send_result(
+        msg["id"],
+        {
+            "files": _signed_files(hass, connection, manager, msg["device_id"]),
+            "links": manager.links_of(msg["device_id"]),
+            "ai_available": ai_available(hass),
+        },
+    )
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/delete_file", vol.Required("file_id"): str})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_delete_file(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """Delete one photo or document."""
+    manager = hass.data.get(DOMAIN, {}).get("manager")
+    if manager is None:
+        connection.send_error(msg["id"], "not_loaded", "Device Atlas is not set up")
+        return
+    found = manager.find_file(msg["file_id"])
+    if not found or not await manager.async_delete_file(msg["file_id"]):
+        connection.send_error(msg["id"], "not_found", "No such file")
+        return
+    connection.send_result(msg["id"], manager.payload())
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{DOMAIN}/add_link",
+        vol.Required("device_id"): str,
+        vol.Required("url"): str,
+        vol.Optional("title"): vol.Any(str, None),
+    }
+)
+@websocket_api.require_admin
+@callback
+def ws_add_link(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """Attach a web address to a device."""
+    _change(hass, connection, msg, lambda m: m.async_add_link(msg["device_id"], msg["url"], msg.get("title")))
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/delete_link", vol.Required("link_id"): str})
+@websocket_api.require_admin
+@callback
+def ws_delete_link(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """Remove a web address from a device."""
+    _change(hass, connection, msg, lambda m: m.async_delete_link(msg["link_id"]))
+
+
+@websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/find_manual", vol.Required("device_id"): str})
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_find_manual(hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict) -> None:
+    """Ask the AI provider for one device's manual and check the answer.
+
+    Sends the manufacturer and model to the provider, and nothing else.
+    """
+    manager = hass.data.get(DOMAIN, {}).get("manager")
+    if manager is None:
+        connection.send_error(msg["id"], "not_loaded", "Device Atlas is not set up")
+        return
+    result = await async_find_manual(hass, manager, msg["device_id"])
+    connection.send_result(msg["id"], {"result": result, "inventory": manager.payload()})

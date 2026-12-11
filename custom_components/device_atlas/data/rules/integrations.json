@@ -1,0 +1,26 @@
+{
+  "description": "Integrations that tell what a device is. 'categories' lists integrations that only make one kind of device. 'software' lists integrations whose entries are services or virtual copies, not hardware.",
+  "version": "1.0",
+  "categories": {
+    "androidtv": "display", "androidtv_remote": "display", "apple_tv": "display", "braviatv": "display",
+    "lg_netcast": "display", "philips_js": "display", "roku": "display", "samsungtv": "display", "vizio": "display", "webostv": "display",
+    "bluesound": "speaker", "denonavr": "speaker", "heos": "speaker", "sonos": "speaker", "yamaha_musiccast": "speaker",
+    "amcrest": "camera", "foscam": "camera", "generic": "camera", "mjpeg": "camera", "onvif": "camera", "reolink": "camera",
+    "brother": "printer", "cups": "printer", "ipp": "printer", "octoprint": "printer",
+    "ecovacs": "vacuum", "roborock": "vacuum", "roomba": "vacuum",
+    "august": "lock", "nuki": "lock", "schlage": "lock",
+    "ecobee": "climate", "honeywell": "climate", "tado": "climate",
+    "myq": "garage", "ratgdo": "garage",
+    "rainbird": "valve",
+    "mobile_app": "mobile",
+    "wled": "lighting",
+    "bluetooth_le_tracker": "tracker", "ibeacon": "tracker", "private_ble_device": "tracker", "tile": "tracker",
+    "glances": "computer", "proxmoxve": "computer", "raspberry_pi": "computer", "rpi_power": "computer", "synology_dsm": "computer",
+    "airthings": "sensor", "awair": "sensor", "sensorpush": "sensor"
+  },
+  "software": [
+    "accuweather", "astroweather", "backup", "cloud", "forecast_solar", "google_translate", "hacs", "hassio",
+    "holiday", "marketplace", "met", "music_assistant", "network_scanner", "nws_alerts", "openweathermap",
+    "radio_browser", "shopping_list", "speedtestdotnet", "spotify", "sun", "systemmonitor", "uptime", "version", "workday"
+  ]
+}

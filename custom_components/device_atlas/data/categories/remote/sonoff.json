@@ -1,0 +1,14 @@
+{
+  "category": "remote",
+  "manufacturer": "SONOFF",
+  "priority": 60,
+  "version": "1.0",
+  "maintainer": "community",
+  "date": "2026-12-11",
+  "patterns": [
+    "snzb-01"
+  ],
+  "examples": [
+    "SONOFF SNZB-01M"
+  ]
+}

@@ -9,7 +9,8 @@
     "hub",
     "bridge",
     "gateway",
-    "coordinator"
+    "coordinator",
+    "bluetooth proxy"
   ],
   "examples": [
     "SmartThings Hub",

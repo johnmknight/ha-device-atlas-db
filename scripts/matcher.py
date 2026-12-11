@@ -244,7 +244,7 @@ def main():
     args = parser.parse_args()
     
     # Load configuration files
-    config_dir = Path(__file__).parent.parent / 'config'
+    config_dir = Path(__file__).parent.parent / 'custom_components' / 'device_atlas' / 'data'
     
     print(f"Loading configuration from {config_dir}...")
     filter_patterns = load_filters(config_dir)

@@ -1,12 +1,12 @@
 {
   "domain": "device_atlas",
   "name": "Device Atlas",
-  "version": "0.1.2",
+  "version": "0.8.0",
   "documentation": "https://github.com/johnmknight/ha-device-atlas-db",
   "issue_tracker": "https://github.com/johnmknight/ha-device-atlas-db/issues",
   "codeowners": ["@johnmknight"],
   "requirements": [],
-  "dependencies": [],
+  "dependencies": ["http", "frontend", "websocket_api"],
   "config_flow": true,
   "iot_class": "calculated",
   "frontend": {
